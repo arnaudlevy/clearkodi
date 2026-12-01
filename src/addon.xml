@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.clearkodi" name="Clear Kodi" version="0.1.7" provider-name="Arnaud Levy">
+<addon id="skin.clearkodi" name="Clear Kodi" version="0.1.11" provider-name="Arnaud Levy">
   <requires>
     <!-- API de skin de Kodi 21 Omega ; compatible avec les versions suivantes (abi 5.17.0) -->
     <import addon="xbmc.gui" version="5.17.0"/>

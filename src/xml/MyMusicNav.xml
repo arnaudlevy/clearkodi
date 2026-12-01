@@ -29,6 +29,8 @@
       <visible>!Container.Content(songs) + !$EXP[PageArtiste]</visible>
       <include>DefilementPage</include>
       <include content="Onglet">
+        <param name="retour1_si" value="Container.Content(artists)"/><param name="retour1" value="SetFocus(9001)"/>
+        <param name="retour2_si" value="Container.Content(albums)"/><param name="retour2" value="SetFocus(9002)"/>
         <param name="id_actif" value="9001"/>
         <param name="id_normal" value="9011"/>
         <param name="libelle" value="Artistes"/>
@@ -36,6 +38,8 @@
         <param name="actif" value="Container.Content(artists)"/>
       </include>
       <include content="Onglet">
+        <param name="retour1_si" value="Container.Content(artists)"/><param name="retour1" value="SetFocus(9001)"/>
+        <param name="retour2_si" value="Container.Content(albums)"/><param name="retour2" value="SetFocus(9002)"/>
         <param name="id_actif" value="9002"/>
         <param name="id_normal" value="9012"/>
         <param name="libelle" value="Albums"/>
@@ -43,6 +47,8 @@
         <param name="actif" value="Container.Content(albums)"/>
       </include>
       <include content="Onglet">
+        <param name="retour1_si" value="Container.Content(artists)"/><param name="retour1" value="SetFocus(9001)"/>
+        <param name="retour2_si" value="Container.Content(albums)"/><param name="retour2" value="SetFocus(9002)"/>
         <param name="id_actif" value="9003"/>
         <param name="id_normal" value="9013"/>
         <param name="libelle" value="Paramètres"/>
@@ -56,8 +62,8 @@
       <left>8</left><top>124</top><width>1904</width><height>1080</height>
       <include>DefilementPage</include>
       <onup>9000</onup>
-      <!-- Retour remonte aux onglets au lieu de quitter la liste -->
-      <onback>SetFocus(9000)</onback>
+      <!-- Retour remonte à l'onglet en cours au lieu de quitter la liste -->
+      <onback>SetFocus(9001)</onback>
       <viewtype label="Artistes">icon</viewtype>
       <orientation>vertical</orientation>
       <scrolltime tween="sine">240</scrolltime>
@@ -75,8 +81,8 @@
       <left>8</left><top>124</top><width>1904</width><height>1080</height>
       <include>DefilementPage</include>
       <onup>9000</onup>
-      <!-- Retour remonte aux onglets au lieu de quitter la liste -->
-      <onback>SetFocus(9000)</onback>
+      <!-- Retour remonte à l'onglet en cours au lieu de quitter la liste -->
+      <onback>SetFocus(9002)</onback>
       <viewtype label="Albums">icon</viewtype>
       <orientation>vertical</orientation>
       <scrolltime tween="sine">240</scrolltime>
@@ -92,7 +98,19 @@
     <!-- ===================== M2 · Artiste : en-tête ===================== -->
     <control type="group">
       <visible>$EXP[PageArtiste]</visible>
-      <!-- Photo : celle du dossier, sinon celle de l'artiste de l'album sélectionné -->
+      <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+      <include content="LienRetour">
+        <param name="id" value="8101"/>
+        <param name="libelle" value="Artistes"/>
+        <param name="largeur" value="180"/>
+        <param name="ondown" value="55"/>
+        <param name="onright" value="55"/>
+      </include>
+      <!-- Photo de l'artiste : Kodi la range dans l'image « thumb » du dossier de l'artiste.
+           Ne pas lire celle de l'album sélectionné : elle change d'un album à l'autre.
+           En quittant la page, Kodi vide Container.Art avant de masquer l'en-tête : la copie
+           gardée dans la propriété PhotoArtiste (posée par la grille 55) évite le rond gris. -->
       <control type="image">
         <left>80</left><top>140</top><width>260</width><height>260</height>
         <texture colordiffuse="vide">circle.png</texture>
@@ -100,12 +118,14 @@
       <control type="image">
         <left>80</left><top>140</top><width>260</width><height>260</height>
         <aspectratio>scale</aspectratio>
-        <texture background="true" diffuse="circle.png">$INFO[Container(55).ListItem.Art(artist.thumb)]</texture>
+        <texture background="true" diffuse="circle.png">$INFO[Window(music).Property(PhotoArtiste)]</texture>
+        <!-- seulement pendant le fondu de sortie : en entrant chez un autre artiste, elle montrerait le précédent -->
+        <visible>!$EXP[PageArtiste]</visible>
       </control>
       <control type="image">
         <left>80</left><top>140</top><width>260</width><height>260</height>
         <aspectratio>scale</aspectratio>
-        <texture background="true" diffuse="circle.png">$INFO[Container.Art(artist.thumb)]</texture>
+        <texture background="true" diffuse="circle.png">$INFO[Container.Art(thumb)]</texture>
       </control>
       <control type="label">
         <left>380</left><top>230</top><width>1460</width><height>80</height>
@@ -132,6 +152,12 @@
       <orientation>vertical</orientation>
       <scrolltime tween="sine">240</scrolltime>
       <visible>$EXP[PageArtiste]</visible>
+      <onup>8101</onup>
+      <!-- Transparente tant que Kodi charge le dossier : sinon on voit un instant les albums
+           de l'artiste précédent. Une animation plutôt que <visible> : la grille doit pouvoir
+           recevoir le focus pendant le chargement. -->
+      <animation effect="fade" start="100" end="0" time="0" condition="Container(55).IsUpdating">Conditional</animation>
+      <onfocus>SetProperty(PhotoArtiste,$ESCINFO[Container.Art(thumb)],music)</onfocus>
       <onclick>PlayMedia($ESCINFO[ListItem.FolderPath],isdir)</onclick>
       <onclick>ActivateWindow(visualisation)</onclick>
       <itemlayout width="300" height="364">

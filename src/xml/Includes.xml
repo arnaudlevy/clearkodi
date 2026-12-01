@@ -270,6 +270,12 @@
     <param name="libelle"/>
     <param name="action"/>
     <param name="actif">false</param>
+    <!-- Retour sur un onglet : jusqu'à deux actions conditionnelles ; si aucune condition
+         n'est vraie, Retour garde son effet normal (Kodi ignore un <onback> dont la condition est fausse) -->
+    <param name="retour1_si">false</param>
+    <param name="retour1">SetFocus(0)</param>
+    <param name="retour2_si">false</param>
+    <param name="retour2">SetFocus(0)</param>
     <definition>
       <control type="button" id="$PARAM[id_actif]">
         <pulseonselect>false</pulseonselect>
@@ -285,6 +291,8 @@
         <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
         <texturenofocus border="13,0,13,0" colordiffuse="accent">underline.png</texturenofocus>
         <onclick>$PARAM[action]</onclick>
+        <onback condition="$PARAM[retour1_si]">$PARAM[retour1]</onback>
+        <onback condition="$PARAM[retour2_si]">$PARAM[retour2]</onback>
         <visible>$PARAM[actif]</visible>
       </control>
       <control type="button" id="$PARAM[id_normal]">
@@ -301,6 +309,8 @@
         <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
         <texturenofocus/>
         <onclick>$PARAM[action]</onclick>
+        <onback condition="$PARAM[retour1_si]">$PARAM[retour1]</onback>
+        <onback condition="$PARAM[retour2_si]">$PARAM[retour2]</onback>
         <visible>!$PARAM[actif]</visible>
       </control>
     </definition>
