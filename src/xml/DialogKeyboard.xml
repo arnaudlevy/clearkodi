@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Clavier virtuel. Kodi écrit lui-même les lettres sur les touches 100 à 172. -->
+<window>
+  <defaultcontrol always="true">300</defaultcontrol>
+  <depth>0.60</depth>
+  <controls>
+    <control type="group">
+      <bottom>0</bottom><left>0</left><width>1920</width><height>640</height>
+      <animation effect="slide" start="0,640" end="0,0" time="250" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="0,640" time="200" tween="cubic" easing="in">WindowClose</animation>
+      <control type="image">
+        <left>0</left><top>-60</top><width>1920</width><height>760</height>
+        <texture border="60">shadow.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left><top>0</top><width>1920</width><height>640</height>
+        <texture colordiffuse="fond">white.png</texture>
+      </control>
+      <control type="label" id="311">
+        <left>120</left><top>28</top><width>1400</width><height>48</height>
+        <font>soustitre</font><textcolor>discret</textcolor>
+      </control>
+      <control type="image">
+        <left>120</left><top>84</top><width>1400</width><height>72</height>
+        <texture border="6" colordiffuse="surface">rect4.png</texture>
+      </control>
+      <control type="edit" id="312">
+        <pulseonselect>false</pulseonselect>
+        <left>148</left><top>84</top><width>1344</width><height>72</height>
+        <font>menu</font><textcolor>texte</textcolor><aligny>center</aligny>
+        <texturefocus/><texturenofocus/>
+        <ondown>7801</ondown>
+      </control>
+      <control type="grouplist" id="7801">
+        <left>120</left><top>180</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation><itemgap>8</itemgap>
+        <onup>312</onup><ondown>7802</ondown><onright>95200</onright>
+        <control type="button" id="100">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="101">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="102">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="103">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="104">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="105">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="106">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="107">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="108">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="109">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="110">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="111">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="112">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+      <control type="grouplist" id="7802">
+        <left>120</left><top>260</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation><itemgap>8</itemgap>
+        <onup>7801</onup><ondown>7803</ondown><onright>95200</onright>
+        <control type="button" id="120">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="121">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="122">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="123">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="124">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="125">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="126">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="127">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="128">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="129">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="130">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="131">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="132">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+      <control type="grouplist" id="7803">
+        <left>120</left><top>340</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation><itemgap>8</itemgap>
+        <onup>7802</onup><ondown>7804</ondown><onright>95200</onright>
+        <control type="button" id="140">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="141">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="142">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="143">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="144">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="145">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="146">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="147">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="148">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="149">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="150">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="151">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="152">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+      <control type="grouplist" id="7804">
+        <left>120</left><top>420</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation><itemgap>8</itemgap>
+        <onup>7803</onup><ondown>7805</ondown><onright>95200</onright>
+        <control type="button" id="160">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="161">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="162">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="163">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="164">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="165">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="166">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="167">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="168">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="169">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="170">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="171">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="172">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+      <control type="grouplist" id="7805">
+        <left>120</left><top>500</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation><itemgap>8</itemgap>
+        <onup>7804</onup><ondown>7801</ondown><onright>95200</onright>
+        <control type="radiobutton" id="304">
+          <pulseonselect>false</pulseonselect>
+          <width>160</width><height>72</height>
+          <label>Symboles</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="303">
+          <pulseonselect>false</pulseonselect>
+          <width>160</width><height>72</height>
+          <label>Verr. maj</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="302">
+          <pulseonselect>false</pulseonselect>
+          <width>160</width><height>72</height>
+          <label>Maj</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="32">
+          <pulseonselect>false</pulseonselect>
+          <width>448</width><height>72</height>
+          <label>Espace</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="305">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label>‹</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="306">
+          <pulseonselect>false</pulseonselect>
+          <width>96</width><height>72</height>
+          <label>›</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+        <control type="radiobutton" id="8">
+          <pulseonselect>false</pulseonselect>
+          <width>176</width><height>72</height>
+          <label>Effacer</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <radiowidth>0</radiowidth><radioheight>0</radioheight>
+          <textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/>
+        </control>
+      </control>
+      <control type="grouplist" id="95200">
+        <left>1540</left><top>84</top><width>300</width><height>520</height>
+        <orientation>vertical</orientation><itemgap>8</itemgap>
+        <onleft>7801</onleft>
+        <control type="button" id="300">
+          <pulseonselect>false</pulseonselect>
+          <width>300</width><height>72</height>
+          <label>$LOCALIZE[12321]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="301">
+          <pulseonselect>false</pulseonselect>
+          <width>300</width><height>72</height>
+          <label>$LOCALIZE[222]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="310">
+          <pulseonselect>false</pulseonselect>
+          <width>300</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="309">
+          <pulseonselect>false</pulseonselect>
+          <width>300</width><height>72</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="307">
+          <pulseonselect>false</pulseonselect>
+          <width>300</width><height>72</height>
+          <label>$LOCALIZE[1006]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+      <control type="panel" id="9010">
+        <left>120</left><top>-96</top><width>1400</width><height>72</height>
+        <orientation>horizontal</orientation>
+        <ondown>7801</ondown>
+        <itemlayout width="96" height="72">
+          <control type="label"><width>96</width><height>72</height><font>soustitre</font><align>center</align><aligny>center</aligny><textcolor>texte</textcolor><label>$INFO[ListItem.Label]</label></control>
+        </itemlayout>
+        <focusedlayout width="96" height="72">
+          <control type="image"><width>96</width><height>72</height><texture border="6" colordiffuse="focus">rect4.png</texture></control>
+          <control type="label"><width>96</width><height>72</height><font>soustitre</font><align>center</align><aligny>center</aligny><textcolor>surfocus</textcolor><label>$INFO[ListItem.Label]</label></control>
+        </focusedlayout>
+      </control>
+      <control type="label" id="313">
+        <left>1540</left><top>28</top><width>300</width><height>48</height>
+        <font>legende</font><textcolor>discret</textcolor><align>right</align>
+      </control>
+      <control type="label" id="314">
+        <left>1540</left><top>28</top><width>300</width><height>48</height>
+        <font>legende</font><textcolor>discret</textcolor><align>right</align>
+        <visible>false</visible>
+      </control>
+    </control>
+  </controls>
+</window>

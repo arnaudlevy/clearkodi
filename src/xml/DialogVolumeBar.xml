@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <depth>0.80</depth>
+  <controls>
+    <control type="group">
+      <centerleft>50%</centerleft><top>40</top><width>560</width><height>48</height>
+      <control type="image">
+        <width>560</width><height>48</height>
+        <texture border="6" colordiffuse="surface">rect4.png</texture>
+      </control>
+      <control type="progress" id="29999">
+        <left>24</left><top>21</top><width>512</width><height>6</height>
+        <texturebg border="3" colordiffuse="vide">bar.png</texturebg>
+        <midtexture border="3" colordiffuse="texte">bar.png</midtexture>
+        <info>Player.Volume</info>
+      </control>
+    </control>
+  </controls>
+</window>

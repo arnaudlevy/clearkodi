@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <depth>0.80</depth>
+  <controls>
+    <control type="image">
+      <centerleft>50%</centerleft><centertop>50%</centertop><width>64</width><height>64</height>
+      <texture colordiffuse="texte">spinner.png</texture>
+      <animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+    </control>
+  </controls>
+</window>

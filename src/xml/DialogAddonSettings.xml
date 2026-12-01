@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>5</defaultcontrol>
+  <depth>0.52</depth>
+  <controls>
+    <control type="group">
+      <centerleft>50%</centerleft><centertop>50%</centertop>
+      <width>1760</width><height>960</height>
+      <include content="PanneauDialogue"><param name="largeur" value="1760"/><param name="hauteur" value="960"/></include>
+      <control type="label" id="2">
+        <left>48</left><top>36</top><width>1400</width><height>60</height>
+        <font>titre</font><textcolor>texte</textcolor>
+      </control>
+      <control type="grouplist" id="3">
+        <left>32</left><top>120</top><width>400</width><height>680</height>
+        <itemgap>4</itemgap><onright>5</onright><onleft>9000</onleft>
+      </control>
+      <control type="button" id="10">
+        <pulseonselect>false</pulseonselect>
+        <width>400</width><height>72</height>
+        <font>corps</font><textcolor>discret</textcolor><focusedcolor>surfocus</focusedcolor>
+        <textoffsetx>28</textoffsetx><aligny>center</aligny>
+        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+        <texturenofocus/>
+      </control>
+      <control type="grouplist" id="5">
+        <left>464</left><top>120</top><width>1160</width><height>680</height>
+        <itemgap>4</itemgap>
+        <onleft>3</onleft><onright>9000</onright><onup>5</onup><ondown>5</ondown>
+      </control>
+      <include content="GabaritsReglages"><param name="largeur" value="1160"/></include>
+      <control type="textbox" id="6">
+        <left>464</left><top>830</top><width>1160</width><height>96</height>
+        <font>legende</font><textcolor>discret</textcolor>
+        <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+      </control>
+      <control type="grouplist" id="9000">
+        <left>1440</left><top>120</top><width>280</width><height>300</height>
+        <orientation>vertical</orientation><itemgap>16</itemgap>
+        <onleft>5</onleft>
+        <control type="button" id="28">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="29">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="30">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>

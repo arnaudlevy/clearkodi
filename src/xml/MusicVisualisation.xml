@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- M4 · En cours de lecture : uniquement la pochette, centrée (colonnes 4 à 9, 860 × 860). -->
+<window>
+  <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <controls>
+    <control type="group">
+      <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+      <control type="image">
+        <left>470</left><top>74</top><width>980</width><height>980</height>
+        <texture border="60">shadow.png</texture>
+      </control>
+      <control type="image">
+        <left>530</left><top>110</top><width>860</width><height>860</height>
+        <texture border="6" colordiffuse="vide">rect4.png</texture>
+      </control>
+      <control type="image">
+        <left>530</left><top>110</top><width>860</width><height>860</height>
+        <aspectratio>scale</aspectratio>
+        <fadetime>400</fadetime>
+        <texture background="true" diffuse="mask860.png">$INFO[Player.Art(thumb)]</texture>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Choix d'un fichier ou d'un dossier : sert notamment à « Installer depuis un zip »,
+  donc à mettre à jour Clear Kodi sans repasser par Estuary.
+  Kodi remplit la liste 450 (ou 451 s'il bascule de vue : même présentation ici).
+-->
+<window>
+  <defaultcontrol always="true">450</defaultcontrol>
+  <depth>0.52</depth>
+  <controls>
+    <control type="group">
+      <centerleft>50%</centerleft><centertop>50%</centertop>
+      <width>1760</width><height>960</height>
+      <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+      <include content="PanneauDialogue"><param name="largeur" value="1760"/><param name="hauteur" value="960"/></include>
+      <control type="label" id="411">
+        <left>48</left><top>36</top><width>1400</width><height>60</height>
+        <font>titre</font><textcolor>texte</textcolor>
+      </control>
+      <control type="list" id="450">
+        <left>24</left><top>104</top><width>1208</width><height>712</height>
+        <onright>9000</onright><onup>450</onup><ondown>450</ondown>
+        <scrolltime tween="sine">200</scrolltime>
+        <itemlayout width="1208" height="74">
+          <include content="LigneFichier"><param name="conteneur" value="450"/></include>
+        </itemlayout>
+        <focusedlayout width="1208" height="74">
+          <include content="LigneFichier"><param name="conteneur" value="450"/><param name="focus" value="true"/></include>
+        </focusedlayout>
+      </control>
+      <control type="list" id="451">
+        <left>24</left><top>104</top><width>1208</width><height>712</height>
+        <onright>9000</onright><onup>451</onup><ondown>451</ondown>
+        <scrolltime tween="sine">200</scrolltime>
+        <itemlayout width="1208" height="74">
+          <include content="LigneFichier"><param name="conteneur" value="451"/></include>
+        </itemlayout>
+        <focusedlayout width="1208" height="74">
+          <include content="LigneFichier"><param name="conteneur" value="451"/><param name="focus" value="true"/></include>
+        </focusedlayout>
+      </control>
+      <control type="label" id="412">
+        <left>48</left><top>860</top><width>1160</width><height>40</height>
+        <font>legende</font><textcolor>discret</textcolor>
+        <haspath>true</haspath>
+      </control>
+      <control type="grouplist" id="9000">
+        <left>1440</left><top>120</top><width>280</width><height>400</height>
+        <orientation>vertical</orientation><itemgap>16</itemgap>
+        <onleft condition="Control.IsVisible(450)">450</onleft>
+        <onleft condition="Control.IsVisible(451)">451</onleft>
+        <control type="button" id="413">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label>$LOCALIZE[186]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>16</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="414">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label>$LOCALIZE[222]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>16</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="415">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label>$LOCALIZE[119]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>16</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <visible>Control.IsEnabled(415)</visible>
+        </control>
+        <control type="button" id="416">
+          <pulseonselect>false</pulseonselect>
+          <width>280</width><height>60</height>
+          <label>$LOCALIZE[749]</label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>16</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+          <visible>Control.IsEnabled(416)</visible>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>

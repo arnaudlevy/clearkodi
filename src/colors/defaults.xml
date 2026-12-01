@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Variables de la collection « Kodi » (mode Clair) dans Figma -->
+<colors>
+  <color name="fond">FFF5F4F1</color>
+  <color name="surface">FFEDEBE7</color>
+  <color name="surface2">FFE6E3DE</color>
+  <color name="texte">FF1C1E22</color>
+  <color name="textedoux">D91C1E22</color><!-- texte à 85 %, titres des cartes sans focus -->
+  <color name="discret">FF6A6E75</color>
+  <color name="accent">FF9A6A12</color>
+  <color name="focus">FF1C1E22</color>
+  <color name="surfocus">FFF4F3F0</color>
+  <color name="vide">FFE0DDD7</color>
+  <color name="voile">C0F5F4F1</color>
+</colors>

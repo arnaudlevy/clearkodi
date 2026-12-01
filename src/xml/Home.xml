@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pas d'accueil : on ouvre directement la bibliothèque, sur les albums. -->
+<window>
+  <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <onload>ActivateWindow(Music,musicdb://albums/,return)</onload>
+  <controls/>
+</window>

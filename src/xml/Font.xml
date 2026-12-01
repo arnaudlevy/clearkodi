@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Styles de texte « Kodi/… » de Figma. Inclusive Sans, OFL 1.1 (fonts/OFL.txt). -->
+<fonts>
+  <fontset id="Default" unicode="true">
+    <!-- noms attendus par Kodi -->
+    <font><name>font10</name><filename>InclusiveSans-Regular.ttf</filename><size>22</size></font>
+    <font><name>font12</name><filename>InclusiveSans-Regular.ttf</filename><size>22</size></font>
+    <font><name>font13</name><filename>InclusiveSans-Regular.ttf</filename><size>26</size></font>
+    <font><name>font14</name><filename>InclusiveSans-Regular.ttf</filename><size>30</size></font>
+    <!-- styles du design -->
+    <font><name>display</name><filename>InclusiveSans-Light.ttf</filename><size>72</size></font>
+    <font><name>titre</name><filename>InclusiveSans-Bold.ttf</filename><size>48</size></font>
+    <font><name>menu</name><filename>InclusiveSans-Regular.ttf</filename><size>40</size></font>
+    <font><name>soustitre</name><filename>InclusiveSans-Regular.ttf</filename><size>30</size></font>
+    <font><name>corps</name><filename>InclusiveSans-Regular.ttf</filename><size>26</size></font>
+    <font><name>legende</name><filename>InclusiveSans-Regular.ttf</filename><size>20</size></font>
+    <font><name>meta</name><filename>InclusiveSans-Medium.ttf</filename><size>20</size></font>
+  </fontset>
+</fonts>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Bibliothèque musicale. Écrans Figma :
+    M1 · Artistes  → vue 50 (cercles)
+    M2 · Artiste   → vue 54 (albums de l'artiste) + en-tête artiste
+    M3 · Albums    → vue 51 (pochettes)
+    M4 · Album     → vue 52 (pistes) + en-tête album
+  La vue 53 sert à tout le reste (genres, fichiers, sources…).
+  Les grilles sont décalées de (−72, −26) par rapport au Figma : voir CartePochette dans Includes.xml.
+-->
+<window>
+  <defaultcontrol always="true">51</defaultcontrol>
+  <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <menucontrol>9000</menucontrol>
+  <views>50,51,52,53,54</views>
+  <controls>
+
+    <!-- ===================== Onglets (M1, M2) ===================== -->
+    <control type="grouplist" id="9000">
+      <left>68</left>
+      <top>60</top>
+      <width>1772</width>
+      <height>64</height>
+      <orientation>horizontal</orientation>
+      <itemgap>20</itemgap>
+      <ondown condition="Control.IsVisible(50)">50</ondown>
+      <ondown condition="Control.IsVisible(51)">51</ondown>
+      <ondown condition="Control.IsVisible(53)">53</ondown>
+      <visible>!Container.Content(songs) + !$EXP[PageArtiste]</visible>
+      <include content="Onglet">
+        <param name="id_actif" value="9001"/>
+        <param name="id_normal" value="9011"/>
+        <param name="libelle" value="Artistes"/>
+        <param name="action" value="Container.Update(musicdb://artists/,replace)"/>
+        <param name="actif" value="Container.Content(artists)"/>
+      </include>
+      <include content="Onglet">
+        <param name="id_actif" value="9002"/>
+        <param name="id_normal" value="9012"/>
+        <param name="libelle" value="Albums"/>
+        <param name="action" value="Container.Update(musicdb://albums/,replace)"/>
+        <param name="actif" value="Container.Content(albums)"/>
+      </include>
+      <include content="Onglet">
+        <param name="id_actif" value="9003"/>
+        <param name="id_normal" value="9013"/>
+        <param name="libelle" value="Paramètres"/>
+        <param name="action" value="ActivateWindow(playersettings)"/>
+        <param name="actif" value="false"/>
+      </include>
+    </control>
+
+    <!-- ===================== M1 · Artistes : grille de cercles ===================== -->
+    <control type="panel" id="50">
+      <left>8</left><top>124</top><width>1904</width><height>956</height>
+      <onup>9000</onup>
+      <viewtype label="Artistes">icon</viewtype>
+      <orientation>vertical</orientation>
+      <scrolltime tween="sine">240</scrolltime>
+      <visible>Container.Content(artists)</visible>
+      <itemlayout width="300" height="348">
+        <include content="CarteArtiste"><param name="conteneur" value="50"/></include>
+      </itemlayout>
+      <focusedlayout width="300" height="348">
+        <include content="CarteArtiste"><param name="conteneur" value="50"/><param name="focus" value="true"/></include>
+      </focusedlayout>
+    </control>
+
+    <!-- ===================== M3 · Albums : grille de pochettes ===================== -->
+    <control type="panel" id="51">
+      <left>8</left><top>124</top><width>1904</width><height>956</height>
+      <onup>9000</onup>
+      <viewtype label="Albums">icon</viewtype>
+      <orientation>vertical</orientation>
+      <scrolltime tween="sine">240</scrolltime>
+      <visible>$EXP[GrilleAlbums]</visible>
+      <itemlayout width="300" height="364">
+        <include content="CartePochette"><param name="conteneur" value="51"/></include>
+      </itemlayout>
+      <focusedlayout width="300" height="364">
+        <include content="CartePochette"><param name="conteneur" value="51"/><param name="focus" value="true"/></include>
+      </focusedlayout>
+    </control>
+
+    <!-- ===================== M2 · Artiste : en-tête ===================== -->
+    <control type="group">
+      <visible>$EXP[PageArtiste]</visible>
+      <!-- Photo : celle du dossier, sinon celle de l'artiste de l'album sélectionné -->
+      <control type="image">
+        <left>80</left><top>140</top><width>260</width><height>260</height>
+        <texture colordiffuse="vide">circle.png</texture>
+      </control>
+      <control type="image">
+        <left>80</left><top>140</top><width>260</width><height>260</height>
+        <aspectratio>scale</aspectratio>
+        <texture background="true" diffuse="circle.png">$INFO[Container(55).ListItem.Art(artist.thumb)]</texture>
+      </control>
+      <control type="image">
+        <left>80</left><top>140</top><width>260</width><height>260</height>
+        <aspectratio>scale</aspectratio>
+        <texture background="true" diffuse="circle.png">$INFO[Container.Art(artist.thumb)]</texture>
+      </control>
+      <control type="label">
+        <left>380</left><top>230</top><width>1460</width><height>80</height>
+        <font>display</font><textcolor>texte</textcolor>
+        <label>$INFO[Container.FolderName]</label>
+      </control>
+    </control>
+
+    <!-- ===================== M2 · Artiste : ses albums =====================
+         Dans la bibliothèque, Kodi ignore le <onclick> de ses propres vues (un clic ouvre
+         toujours le dossier). La vue 54 n'est donc qu'un relais invisible qui renvoie le
+         focus vers la grille 55 : celle-ci charge elle-même le dossier de l'artiste,
+         et pour un contenu chargé par le skin, Kodi exécute bien le <onclick>. -->
+    <control type="panel" id="54">
+      <left>0</left><top>0</top><width>1</width><height>1</height>
+      <viewtype label="Albums de l'artiste">icon</viewtype>
+      <visible>$EXP[PageArtiste]</visible>
+      <onfocus>SetFocus(55)</onfocus>
+      <itemlayout width="1" height="1"/>
+      <focusedlayout width="1" height="1"/>
+    </control>
+    <control type="panel" id="55">
+      <left>8</left><top>434</top><width>1904</width><height>646</height>
+      <orientation>vertical</orientation>
+      <scrolltime tween="sine">240</scrolltime>
+      <visible>$EXP[PageArtiste]</visible>
+      <onclick>PlayMedia($ESCINFO[ListItem.FolderPath],isdir)</onclick>
+      <onclick>ActivateWindow(visualisation)</onclick>
+      <itemlayout width="300" height="364">
+        <include content="CartePochette"><param name="conteneur" value="55"/><param name="sous_titre" value="$INFO[ListItem.Year]"/></include>
+      </itemlayout>
+      <focusedlayout width="300" height="364">
+        <include content="CartePochette"><param name="conteneur" value="55"/><param name="sous_titre" value="$INFO[ListItem.Year]"/><param name="focus" value="true"/></include>
+      </focusedlayout>
+      <content target="music" sortby="year" sortorder="ascending">$INFO[Container.FolderPath]</content>
+    </control>
+
+    <!-- ===================== M4 · Album : en-tête ===================== -->
+    <control type="group">
+      <visible>Container.Content(songs)</visible>
+
+      <include content="LienRetour">
+        <param name="id" value="8001"/>
+        <param name="libelle" value="Retour"/>
+        <param name="ondown" value="8002"/>
+        <param name="onright" value="8002"/>
+      </include>
+
+      <!-- Pochette : colonnes 1 à 4 -->
+      <control type="image">
+        <left>20</left><top>134</top><width>680</width><height>680</height>
+        <texture border="60">shadow.png</texture>
+      </control>
+      <control type="image">
+        <left>80</left><top>170</top><width>560</width><height>560</height>
+        <texture border="6" colordiffuse="vide">rect4.png</texture>
+      </control>
+      <control type="image">
+        <left>80</left><top>170</top><width>560</width><height>560</height>
+        <aspectratio>scale</aspectratio>
+        <texture background="true" diffuse="mask560.png">$INFO[Container(52).ListItem.Art(thumb)]</texture>
+      </control>
+
+      <!-- Titre, artiste, année : colonnes 5 à 12 -->
+      <control type="label">
+        <left>680</left><top>160</top><width>1160</width><height>94</height>
+        <font>display</font><textcolor>texte</textcolor>
+        <label>$INFO[Container(52).ListItem.Album]</label>
+      </control>
+      <control type="label">
+        <left>680</left><top>256</top><width>1160</width><height>40</height>
+        <font>soustitre</font><textcolor>texte</textcolor>
+        <label>$INFO[Container(52).ListItem.AlbumArtist]</label>
+      </control>
+      <control type="label">
+        <left>680</left><top>298</top><width>1160</width><height>32</height>
+        <font>legende</font><textcolor>discret</textcolor>
+        <label>$INFO[Container(52).ListItem.Year]</label>
+      </control>
+
+      <!-- Lire : tout l'album, puis l'écran de lecture -->
+      <control type="button" id="8002">
+        <pulseonselect>false</pulseonselect>
+        <left>680</left><top>356</top><width>auto</width><height>60</height>
+        <label>Lire</label>
+        <font>soustitre</font>
+        <align>center</align><aligny>center</aligny>
+        <textoffsetx>32</textoffsetx>
+        <textcolor>texte</textcolor>
+        <focusedcolor>surfocus</focusedcolor>
+        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        <onclick>PlayMedia($ESCINFO[Container.FolderPath],isdir)</onclick>
+        <onclick>ActivateWindow(visualisation)</onclick>
+        <onup>8001</onup>
+        <onleft>8001</onleft>
+        <ondown>52</ondown>
+      </control>
+    </control>
+
+    <!-- ===================== M4 · Album : pistes ===================== -->
+    <control type="list" id="52">
+      <left>656</left><top>432</top><width>1208</width><height>608</height>
+      <onup>8002</onup>
+      <onleft>8001</onleft>
+      <viewtype label="Pistes">list</viewtype>
+      <scrolltime tween="sine">200</scrolltime>
+      <visible>Container.Content(songs)</visible>
+      <itemlayout width="1208" height="74">
+        <include content="LignePiste"><param name="conteneur" value="52"/></include>
+      </itemlayout>
+      <focusedlayout width="1208" height="74">
+        <include content="LignePiste"><param name="conteneur" value="52"/><param name="focus" value="true"/></include>
+      </focusedlayout>
+    </control>
+
+    <!-- ===================== Liste générique (genres, fichiers, sources…) ===================== -->
+    <control type="list" id="53">
+      <left>56</left><top>134</top><width>1808</width><height>906</height>
+      <onup>9000</onup>
+      <viewtype label="Liste">list</viewtype>
+      <scrolltime tween="sine">200</scrolltime>
+      <visible>!Container.Content(artists) + !Container.Content(albums) + !Container.Content(songs)</visible>
+      <itemlayout width="1808" height="74">
+        <include content="LigneListe"><param name="conteneur" value="53"/></include>
+      </itemlayout>
+      <focusedlayout width="1808" height="74">
+        <include content="LigneListe"><param name="conteneur" value="53"/><param name="focus" value="true"/></include>
+      </focusedlayout>
+    </control>
+
+  </controls>
+</window>

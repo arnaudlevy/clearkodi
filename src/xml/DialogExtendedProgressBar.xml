@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <depth>0.80</depth>
+  <controls>
+    <control type="group">
+      <left>1180</left><top>940</top><width>660</width><height>100</height>
+      <control type="image">
+        <width>660</width><height>100</height>
+        <texture border="6" colordiffuse="surface">rect4.png</texture>
+      </control>
+      <control type="label" id="31">
+        <left>24</left><top>12</top><width>612</width><height>32</height>
+        <font>legende</font><textcolor>texte</textcolor>
+      </control>
+      <control type="label" id="30">
+        <left>24</left><top>44</top><width>612</width><height>28</height>
+        <font>meta</font><textcolor>discret</textcolor>
+      </control>
+      <control type="progress" id="32">
+        <left>24</left><top>80</top><width>612</width><height>6</height>
+        <texturebg border="3" colordiffuse="vide">bar.png</texturebg>
+        <midtexture border="3" colordiffuse="accent">bar.png</midtexture>
+      </control>
+    </control>
+  </controls>
+</window>

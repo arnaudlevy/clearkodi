@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Le hub des paramètres n'existe pas : on va directement à la section Lecture. -->
+<window>
+  <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <onload>ReplaceWindow(playersettings)</onload>
+  <controls/>
+</window>

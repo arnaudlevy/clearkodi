@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  M5 · Paramètres. En haut, les sections de Kodi sous forme d'onglets ;
+  à gauche (colonnes 1 à 3), les catégories de la section ;
+  à droite (colonnes 5 à 12), les réglages ; en bas, l'aide du réglage sélectionné.
+-->
+<window>
+  <defaultcontrol always="true">3</defaultcontrol>
+  <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <controls>
+
+    <!-- Retour à la bibliothèque (les onglets utilisent ReplaceWindow : un seul « retour » suffit) -->
+    <include content="LienRetour">
+      <param name="id" value="9099"/>
+      <param name="libelle" value="Retour"/>
+      <param name="action" value="Action(Back)"/>
+      <param name="ondown" value="3"/>
+      <param name="onright" value="9100"/>
+    </include>
+
+    <control type="grouplist" id="9100">
+      <left>264</left><top>60</top><width>1576</width><height>64</height>
+      <orientation>horizontal</orientation>
+      <itemgap>20</itemgap>
+      <onleft>9099</onleft>
+      <ondown>3</ondown>
+      <include content="Onglet">
+        <param name="id_actif" value="9101"/><param name="id_normal" value="9111"/>
+        <param name="libelle" value="Lecture"/>
+        <param name="action" value="ReplaceWindow(playersettings)"/>
+        <param name="actif" value="Window.IsActive(playersettings)"/>
+      </include>
+      <include content="Onglet">
+        <param name="id_actif" value="9102"/><param name="id_normal" value="9112"/>
+        <param name="libelle" value="Bibliothèque"/>
+        <param name="action" value="ReplaceWindow(mediasettings)"/>
+        <param name="actif" value="Window.IsActive(mediasettings)"/>
+      </include>
+      <include content="Onglet">
+        <param name="id_actif" value="9103"/><param name="id_normal" value="9113"/>
+        <param name="libelle" value="Interface"/>
+        <param name="action" value="ReplaceWindow(interfacesettings)"/>
+        <param name="actif" value="Window.IsActive(interfacesettings)"/>
+      </include>
+      <include content="Onglet">
+        <param name="id_actif" value="9104"/><param name="id_normal" value="9114"/>
+        <param name="libelle" value="Système"/>
+        <param name="action" value="ReplaceWindow(systemsettings)"/>
+        <param name="actif" value="Window.IsActive(systemsettings)"/>
+      </include>
+    </control>
+
+    <!-- Catégories (Kodi remplit ce groupe en clonant le bouton 10) -->
+    <control type="grouplist" id="3">
+      <left>44</left><top>196</top><width>576</width><height>656</height>
+      <itemgap>6</itemgap>
+      <onup>9100</onup>
+      <ondown>9098</ondown>
+      <onright>5</onright>
+      <onleft>5</onleft>
+    </control>
+
+    <!-- Mettre à jour un skin ou une extension depuis un zip, sans quitter Clear Kodi -->
+    <control type="button" id="9098">
+      <pulseonselect>false</pulseonselect>
+      <left>44</left><top>876</top><width>576</width><height>64</height>
+      <label>Installer depuis un zip…</label>
+      <font>legende</font>
+      <textcolor>discret</textcolor>
+      <focusedcolor>surfocus</focusedcolor>
+      <textoffsetx>36</textoffsetx>
+      <aligny>center</aligny>
+      <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+      <texturenofocus/>
+      <onclick>InstallFromZip</onclick>
+      <onup>3</onup>
+      <ondown>20</ondown>
+      <onright>5</onright>
+    </control>
+
+    <!-- Niveau des réglages (Basique, Standard, Avancé, Expert) : Kodi écrit le libellé -->
+    <control type="button" id="20">
+      <pulseonselect>false</pulseonselect>
+      <left>44</left><top>944</top><width>576</width><height>64</height>
+      <font>legende</font>
+      <textcolor>discret</textcolor>
+      <focusedcolor>surfocus</focusedcolor>
+      <textoffsetx>36</textoffsetx>
+      <aligny>center</aligny>
+      <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+      <texturenofocus/>
+      <onclick>SettingsLevelChange</onclick>
+      <onup>9098</onup>
+      <onright>5</onright>
+    </control>
+    <control type="button" id="10">
+      <pulseonselect>false</pulseonselect>
+      <width>576</width><height>72</height>
+      <font>menu</font>
+      <textcolor>discret</textcolor>
+      <focusedcolor>surfocus</focusedcolor>
+      <textoffsetx>36</textoffsetx>
+      <aligny>center</aligny>
+      <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+      <texturenofocus/>
+    </control>
+
+    <control type="image">
+      <left>659</left><top>200</top><width>2</width><height>760</height>
+      <texture colordiffuse="surface2">white.png</texture>
+    </control>
+
+    <!-- Réglages -->
+    <control type="grouplist" id="5">
+      <left>680</left><top>196</top><width>1160</width><height>720</height>
+      <itemgap>4</itemgap>
+      <onleft>3</onleft>
+      <onright>3</onright>
+      <onup>5</onup>
+      <ondown>5</ondown>
+    </control>
+    <include content="GabaritsReglages"><param name="largeur" value="1160"/></include>
+
+    <!-- Aide du réglage sélectionné -->
+    <control type="textbox" id="6">
+      <left>680</left><top>944</top><width>1160</width><height>80</height>
+      <font>legende</font>
+      <textcolor>discret</textcolor>
+      <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+    </control>
+
+    <control type="label" id="2">
+      <visible>false</visible>
+    </control>
+  </controls>
+</window>

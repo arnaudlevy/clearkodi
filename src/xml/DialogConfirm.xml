@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <depth>0.52</depth>
+  <controls>
+    <control type="group">
+      <centerleft>50%</centerleft><centertop>50%</centertop>
+      <width>960</width><height>440</height>
+      <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+      <include content="PanneauDialogue"><param name="largeur" value="960"/><param name="hauteur" value="440"/></include>
+      <control type="label" id="1">
+        <left>48</left><top>40</top><width>864</width><height>60</height>
+        <font>titre</font><textcolor>texte</textcolor>
+      </control>
+      <control type="textbox" id="9">
+        <left>48</left><top>120</top><width>864</width><height>170</height>
+        <font>corps</font><textcolor>texte</textcolor>
+        <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+      </control>
+      <control type="progress" id="20">
+        <left>48</left><top>300</top><width>864</width><height>6</height>
+        <texturebg border="3" colordiffuse="vide">bar.png</texturebg>
+        <midtexture border="3" colordiffuse="accent">bar.png</midtexture>
+        <info>System.Progressbar</info>
+      </control>
+      <control type="grouplist" id="9000">
+        <left>48</left><top>340</top><width>864</width><height>60</height>
+        <orientation>horizontal</orientation>
+        <align>right</align>
+        <itemgap>16</itemgap>
+        <control type="button" id="11">
+          <pulseonselect>false</pulseonselect>
+          <width>auto</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="10">
+          <pulseonselect>false</pulseonselect>
+          <width>auto</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+        <control type="button" id="12">
+          <pulseonselect>false</pulseonselect>
+          <width>auto</width><height>60</height>
+          <label></label>
+          <font>soustitre</font><align>center</align><aligny>center</aligny>
+          <textoffsetx>32</textoffsetx>
+          <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>
