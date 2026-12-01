@@ -160,6 +160,10 @@ TAG_NAV = ("onup", "ondown", "onleft", "onright", "onnext", "onprev", "onback")
 TAG_CONDITIONS = {"visible", "enable", "onclick", "onfocus", "onunfocus", "onload", "onunload",
                   "selected", "usealttexture", "onup", "ondown", "onleft", "onright", "onback",
                   "onnext", "onprev", "label", "label2", "info", "texture"}
+# conditions booléennes (pas les actions ni les libellés)
+TAG_BOOLEENS = {"visible", "enable", "selected", "usealttexture", "expression"}
+# « ( » en début de condition ou après un opérateur : regroupement, interdit par Kodi
+RE_PAREN_GROUPE = re.compile(r"(?:^|[\s+|!\[])\(")
 CONTENEURS = {"list", "panel", "wraplist", "fixedlist", "epggrid"}
 # Kodi fait « pulser » en boucle le fond de ces contrôles quand ils ont le focus,
 # sauf <pulseonselect>false</pulseonselect>
@@ -307,6 +311,11 @@ class Skin:
                     self.variables.add(n.attrib.get("name"))
                 elif n.tag == "expression":
                     self.expressions.add(n.attrib.get("name"))
+                    if RE_PAREN_GROUPE.search(n.texte):
+                        self.r.erreur(f"{n.ou()} : regroupement par ( ) dans l'expression « {n.attrib.get('name')} » : "
+                                      "Kodi attend [ ]")
+                    if not balance(n.texte):
+                        self.r.erreur(f"{n.ou()} : parenthèses ou crochets déséquilibrés dans l'expression « {n.attrib.get('name')} »")
 
     # ---------- includes ----------
 
@@ -415,6 +424,10 @@ class Skin:
                         self.r.erreur(f"{ou} : $LOCALIZE[{m.group(1)}] est une chaîne du skin mais src/language/ n'existe pas")
             conds = [n.texte] if n.tag in TAG_CONDITIONS else []
             conds += [v for k, v in n.attrib.items() if k == "condition"]
+            booleens = ([n.texte] if n.tag in TAG_BOOLEENS else []) + [v for k, v in n.attrib.items() if k == "condition"]
+            for s in booleens:
+                if RE_PAREN_GROUPE.search(s):
+                    self.r.erreur(f"{ou} : regroupement par ( ) dans une condition : Kodi attend [ ] — {s}")
             for s in conds:
                 if not balance(s):
                     self.r.erreur(f"{ou} : parenthèses ou crochets déséquilibrés dans <{n.tag}> : {s}")

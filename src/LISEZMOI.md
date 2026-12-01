@@ -1,6 +1,6 @@
 # Clear Kodi — skin musical pour Kodi
 
-Version 0.1.3, pour Kodi 21 « Omega » et suivants (API de skin 5.17). XML vérifié, pas encore essayé dans Kodi : signale ce qui coince.
+Version 0.1.7, pour Kodi 21 « Omega » et suivants (API de skin 5.17). XML vérifié, pas encore essayé dans Kodi : signale ce qui coince.
 
 ## Ce qu'il contient
 
@@ -23,7 +23,7 @@ Il n'y a pas d'accueil : Kodi s'ouvre directement sur les albums.
 1. Avant de changer de skin, configure ta bibliothèque musicale avec Estuary
    (ajout de la source, scan). Ces écrans d'administration ne sont pas encore
    dessinés dans Clear Kodi.
-2. Add-ons › Installer depuis un fichier zip › `skin.clearkodi-0.1.3.zip`
+2. Add-ons › Installer depuis un fichier zip › `skin.clearkodi-0.1.7.zip`
    (il faut avoir autorisé les sources inconnues).
 3. Accepte de garder le skin quand Kodi le propose.
 

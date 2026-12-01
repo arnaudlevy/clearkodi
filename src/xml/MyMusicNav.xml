@@ -27,6 +27,7 @@
       <ondown condition="Control.IsVisible(51)">51</ondown>
       <ondown condition="Control.IsVisible(53)">53</ondown>
       <visible>!Container.Content(songs) + !$EXP[PageArtiste]</visible>
+      <include>DefilementPage</include>
       <include content="Onglet">
         <param name="id_actif" value="9001"/>
         <param name="id_normal" value="9011"/>
@@ -52,8 +53,11 @@
 
     <!-- ===================== M1 · Artistes : grille de cercles ===================== -->
     <control type="panel" id="50">
-      <left>8</left><top>124</top><width>1904</width><height>956</height>
+      <left>8</left><top>124</top><width>1904</width><height>1080</height>
+      <include>DefilementPage</include>
       <onup>9000</onup>
+      <!-- Retour remonte aux onglets au lieu de quitter la liste -->
+      <onback>SetFocus(9000)</onback>
       <viewtype label="Artistes">icon</viewtype>
       <orientation>vertical</orientation>
       <scrolltime tween="sine">240</scrolltime>
@@ -68,8 +72,11 @@
 
     <!-- ===================== M3 · Albums : grille de pochettes ===================== -->
     <control type="panel" id="51">
-      <left>8</left><top>124</top><width>1904</width><height>956</height>
+      <left>8</left><top>124</top><width>1904</width><height>1080</height>
+      <include>DefilementPage</include>
       <onup>9000</onup>
+      <!-- Retour remonte aux onglets au lieu de quitter la liste -->
+      <onback>SetFocus(9000)</onback>
       <viewtype label="Albums">icon</viewtype>
       <orientation>vertical</orientation>
       <scrolltime tween="sine">240</scrolltime>
@@ -159,24 +166,24 @@
       <control type="image">
         <left>80</left><top>170</top><width>560</width><height>560</height>
         <aspectratio>scale</aspectratio>
-        <texture background="true" diffuse="mask560.png">$INFO[Container(52).ListItem.Art(thumb)]</texture>
+        <texture background="true" diffuse="mask560.png">$INFO[Container(56).ListItem.Art(thumb)]</texture>
       </control>
 
       <!-- Titre, artiste, année : colonnes 5 à 12 -->
       <control type="label">
         <left>680</left><top>160</top><width>1160</width><height>94</height>
         <font>display</font><textcolor>texte</textcolor>
-        <label>$INFO[Container(52).ListItem.Album]</label>
+        <label>$INFO[Container(56).ListItem.Album]</label>
       </control>
       <control type="label">
         <left>680</left><top>256</top><width>1160</width><height>40</height>
         <font>soustitre</font><textcolor>texte</textcolor>
-        <label>$INFO[Container(52).ListItem.AlbumArtist]</label>
+        <label>$INFO[Container(56).ListItem.AlbumArtist]</label>
       </control>
       <control type="label">
         <left>680</left><top>298</top><width>1160</width><height>32</height>
         <font>legende</font><textcolor>discret</textcolor>
-        <label>$INFO[Container(52).ListItem.Year]</label>
+        <label>$INFO[Container(56).ListItem.Year]</label>
       </control>
 
       <!-- Lire : tout l'album, puis l'écran de lecture -->
@@ -195,24 +202,37 @@
         <onclick>ActivateWindow(visualisation)</onclick>
         <onup>8001</onup>
         <onleft>8001</onleft>
-        <ondown>52</ondown>
+        <ondown>56</ondown>
       </control>
     </control>
 
     <!-- ===================== M4 · Album : pistes ===================== -->
+    <!-- Comme pour la page artiste : la vue 52 de Kodi n'est qu'un relais invisible.
+         Sa liste commence par l'élément parent « .. » (ligne vide, et en-tête vide quand
+         il est sélectionné) ; la liste 56 charge elle-même le dossier, sans « .. ». -->
     <control type="list" id="52">
+      <left>0</left><top>0</top><width>1</width><height>1</height>
+      <viewtype label="Pistes">list</viewtype>
+      <visible>Container.Content(songs)</visible>
+      <onfocus>SetFocus(56)</onfocus>
+      <itemlayout width="1" height="1"/>
+      <focusedlayout width="1" height="1"/>
+    </control>
+    <control type="list" id="56">
       <left>656</left><top>432</top><width>1208</width><height>608</height>
       <onup>8002</onup>
       <onleft>8001</onleft>
-      <viewtype label="Pistes">list</viewtype>
       <scrolltime tween="sine">200</scrolltime>
       <visible>Container.Content(songs)</visible>
+      <!-- tout l'album, en commençant par la piste choisie (playoffset compte à partir de 1) -->
+      <onclick>PlayMedia($ESCINFO[Container.FolderPath],isdir,playoffset=$INFO[Container(56).CurrentItem])</onclick>
       <itemlayout width="1208" height="74">
-        <include content="LignePiste"><param name="conteneur" value="52"/></include>
+        <include content="LignePiste"><param name="conteneur" value="56"/></include>
       </itemlayout>
       <focusedlayout width="1208" height="74">
-        <include content="LignePiste"><param name="conteneur" value="52"/><param name="focus" value="true"/></include>
+        <include content="LignePiste"><param name="conteneur" value="56"/><param name="focus" value="true"/></include>
       </focusedlayout>
+      <content target="music" sortby="track" sortorder="ascending">$INFO[Container.FolderPath]</content>
     </control>
 
     <!-- ===================== Liste générique (genres, fichiers, sources…) ===================== -->

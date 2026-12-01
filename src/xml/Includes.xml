@@ -7,7 +7,14 @@
 
   <!-- ===== Conditions nommées ($EXP[…]) ===== -->
   <expression name="PageArtiste">Container.Content(albums) + String.StartsWith(Container.FolderPath,musicdb://artists/)</expression>
+  <!-- Les onglets défilent avec la grille : ils sortent par le haut (et la grille remonte d'autant)
+       dès que la sélection quitte la première rangée, et reviennent quand ils reprennent le focus. -->
+  <expression name="PageDefilee">!ControlGroup(9000).HasFocus() + [[Control.IsVisible(50) + [Container(50).HasPrevious | !Container(50).Row(0)]] | [Control.IsVisible(51) + [Container(51).HasPrevious | !Container(51).Row(0)]]]</expression>
   <expression name="GrilleAlbums">Container.Content(albums) + !String.StartsWith(Container.FolderPath,musicdb://artists/)</expression>
+
+  <include name="DefilementPage">
+    <animation effect="slide" end="0,-124" time="240" tween="sine" easing="inout" condition="$EXP[PageDefilee]">Conditional</animation>
+  </include>
 
   <!-- ===== Lien retour (composant Figma « Lien retour ») =====
        Chevron 24 px + libellé, marges 12 / 8. Focus = fond sombre, texte clair.
