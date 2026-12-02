@@ -4,6 +4,15 @@ Le skin est dans `src/` (sa notice utilisateur : [src/LISEZMOI.md](src/LISEZMOI.
 Les outils sont dans [tools/clearkodi.py](tools/clearkodi.py) : Python 3.8+, rien à installer.
 Le `Makefile` en donne des raccourcis.
 
+![Accueil](docs/M1 · Accueil.jpg)
+![Artistes](docs/M2 · Artistes.jpg)
+![Artiste](docs/M3 · Artiste.jpg)
+![Albums](docs/M4 · Albums.jpg)
+![Album](docs/M5 · Album.jpg)
+![En cours de lecture](docs/M6 · En cours de lecture.jpg)
+![Paramètres](docs/M7 · Paramètres.jpg)
+
+
 ## Vérifier sans lancer Kodi
 
 ```bash
@@ -132,9 +141,9 @@ Il s'installe par Extensions › Installer depuis un fichier zip.
 
 ## Ombres de focus
 
-`src/media/ombre-carre.png` et `ombre-cercle.png` sont générées par [tools/ombres.py](tools/ombres.py)
+`src/media/ombre-carre.png` et `ombre-cercle.png` sont générées par [tools/textures.py](tools/textures.py)
 à partir de l'effet Figma (noir 28 %, décalage 0 / 22, flou 48). Si l'effet change dans Figma,
-modifie les constantes en tête du script puis `make ombres`.
+modifie les constantes en tête du script puis `make textures`.
 
 Kodi coupe tout ce qui dépasse d'un conteneur (liste, grille). Les grilles sont donc
 agrandies de la place de l'ombre (72 px à gauche et à droite, 26 en haut) et le contenu
