@@ -4,19 +4,19 @@ Le skin est dans `src/` (sa notice utilisateur : [src/LISEZMOI.md](src/LISEZMOI.
 Les outils sont dans [tools/clearkodi.py](tools/clearkodi.py) : Python 3.8+, rien à installer.
 Le `Makefile` en donne des raccourcis.
 
-![Accueil](docs/M1 · Accueil.jpg)
+![Accueil](docs/M1.jpg)
 
-![Artistes](docs/M2 · Artistes.jpg)
+![Artistes](docs/M2.jpg)
 
-![Artiste](docs/M3 · Artiste.jpg)
+![Artiste](docs/M3.jpg)
 
-![Albums](docs/M4 · Albums.jpg)
+![Albums](docs/M4.jpg)
 
-![Album](docs/M5 · Album.jpg)
+![Album](docs/M5.jpg)
 
-![En cours de lecture](docs/M6 · En cours de lecture.jpg)
+![En cours de lecture](docs/M6.jpg)
 
-![Paramètres](docs/M7 · Paramètres.jpg)
+![Paramètres](docs/M7.jpg)
 
 
 ## Vérifier sans lancer Kodi
