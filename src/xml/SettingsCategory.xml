@@ -1,63 +1,242 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  M5 · Paramètres. En haut, les sections de Kodi sous forme d'onglets ;
-  à gauche (colonnes 1 à 3), les catégories de la section ;
-  à droite (colonnes 5 à 12), les réglages ; en bas, l'aide du réglage sélectionné.
+  M7 · Paramètres. En haut, les onglets de l'application ; à gauche (colonnes 1 à 4), les
+  cinq catégories du Figma ; à droite (colonnes 5 à 12), les réglages ; en bas, l'aide.
+
+  Chaque entrée ouvre une section de Kodi directement sur une de ses catégories
+  (ReplaceWindow(section,catégorie)) : d'abord les cinq du Figma (Lecture, Sortie audio,
+  Bibliothèque, Interface, Système), puis toutes les autres catégories de Kodi, par section
+  (hors TV en direct, jeux et catégories internes). Celles qui n'existent qu'à partir du
+  niveau Avancé le disent dans leur libellé : en dessous, Kodi afficherait la première
+  catégorie de la section.
+  La catégorie choisie est retenue dans Window(home).Property(clearkodi.reglage) : c'est elle
+  qui porte l'état « Sélectionné », pas la fenêtre (Sortie audio et Système partagent la même).
+
+  Kodi exige sa propre liste de catégories (grouplist 3, boutons clonés du 10) : elle est
+  placée hors de l'écran. Quand Kodi y pose le focus (à l'ouverture), le bouton 10 le renvoie
+  aussitôt sur la catégorie du Figma qui correspond.
 -->
 <window>
   <defaultcontrol always="true">3</defaultcontrol>
   <backgroundcolor>FFF5F4F1</backgroundcolor>
+  <menucontrol>9000</menucontrol>
   <controls>
 
-    <!-- Retour à la bibliothèque (les onglets utilisent ReplaceWindow : un seul « retour » suffit) -->
-    <include content="LienRetour">
-      <param name="id" value="9099"/>
-      <param name="libelle" value="Retour"/>
-      <param name="action" value="Action(Back)"/>
-      <param name="ondown" value="3"/>
-      <param name="onright" value="9100"/>
-    </include>
-
-    <control type="grouplist" id="9100">
-      <left>264</left><top>60</top><width>1576</width><height>64</height>
-      <orientation>horizontal</orientation>
-      <itemgap>20</itemgap>
-      <onleft>9099</onleft>
-      <ondown>3</ondown>
-      <include content="Onglet">
-        <param name="id_actif" value="9101"/><param name="id_normal" value="9111"/>
-        <param name="libelle" value="Lecture"/>
-        <param name="action" value="ReplaceWindow(playersettings)"/>
-        <param name="actif" value="Window.IsActive(playersettings)"/>
-      </include>
-      <include content="Onglet">
-        <param name="id_actif" value="9102"/><param name="id_normal" value="9112"/>
-        <param name="libelle" value="Bibliothèque"/>
-        <param name="action" value="ReplaceWindow(mediasettings)"/>
-        <param name="actif" value="Window.IsActive(mediasettings)"/>
-      </include>
-      <include content="Onglet">
-        <param name="id_actif" value="9103"/><param name="id_normal" value="9113"/>
-        <param name="libelle" value="Interface"/>
-        <param name="action" value="ReplaceWindow(interfacesettings)"/>
-        <param name="actif" value="Window.IsActive(interfacesettings)"/>
-      </include>
-      <include content="Onglet">
-        <param name="id_actif" value="9104"/><param name="id_normal" value="9114"/>
-        <param name="libelle" value="Système"/>
-        <param name="action" value="ReplaceWindow(systemsettings)"/>
-        <param name="actif" value="Window.IsActive(systemsettings)"/>
-      </include>
+    <control type="grouplist" id="9000">
+      <include>PositionOnglets</include>
+      <ondown>9200</ondown>
+      <include>Onglets</include>
     </control>
 
-    <!-- Catégories (Kodi remplit ce groupe en clonant le bouton 10) -->
+    <!-- Liste de catégories de Kodi, hors de l'écran mais focalisable -->
     <control type="grouplist" id="3">
-      <left>44</left><top>196</top><width>576</width><height>656</height>
+      <left>-3000</left><top>196</top><width>576</width><height>760</height>
+    </control>
+    <control type="button" id="10">
+      <pulseonselect>false</pulseonselect>
+      <width>576</width><height>67</height>
+      <texturefocus/><texturenofocus/>
+      <onfocus condition="String.IsEmpty(Window(home).Property(clearkodi.reglage))">SetFocus(9201)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),lecture)">SetFocus(9201)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),sortie)">SetFocus(9202)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),bibliotheque)">SetFocus(9203)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),interface)">SetFocus(9204)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),systeme)">SetFocus(9205)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),video)">SetFocus(9206)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),disques)">SetFocus(9207)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),images)">SetFocus(9208)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),langue)">SetFocus(9209)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),soustitres)">SetFocus(9210)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),sources)">SetFocus(9211)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),fichiers)">SetFocus(9212)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),bibvideo)">SetFocus(9213)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),bibimages)">SetFocus(9214)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),region)">SetFocus(9215)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),veille)">SetFocus(9216)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),verrou)">SetFocus(9217)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),autres)">SetFocus(9218)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),entrees)">SetFocus(9219)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),internet)">SetFocus(9220)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),energie)">SetFocus(9221)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),extensions)">SetFocus(9222)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),journal)">SetFocus(9223)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),appareil)">SetFocus(9224)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),controle)">SetFocus(9225)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),upnp)">SetFocus(9226)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),airplay)">SetFocus(9227)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),smb)">SetFocus(9228)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),nfs)">SetFocus(9229)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),cache)">SetFocus(9230)</onfocus>
+      <onfocus condition="String.IsEqual(Window(home).Property(clearkodi.reglage),meteo)">SetFocus(9231)</onfocus>
+    </control>
+
+    <!-- La colonne de gauche ne s'anime pas : chaque changement de catégorie rouvre la fenêtre
+         (ReplaceWindow), seule la colonne des réglages apparaît en fondu. -->
+
+    <!-- ===================== Catégories du Figma ===================== -->
+    <control type="grouplist" id="9200">
+      <left>44</left><top>196</top><width>576</width><height>660</height>
+      <scrolltime tween="sine">200</scrolltime>
+      <orientation>vertical</orientation>
       <itemgap>6</itemgap>
-      <onup>9100</onup>
+      <onup>9000</onup>
       <ondown>9098</ondown>
       <onright>5</onright>
-      <onleft>5</onleft>
+      <include content="Categorie">
+        <param name="id" value="9201"/><param name="libelle" value="Lecture"/><param name="cle" value="lecture"/>
+        <param name="ouvrir" value="playersettings,musicplayer"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9202"/><param name="libelle" value="Sortie audio"/><param name="cle" value="sortie"/>
+        <param name="ouvrir" value="systemsettings,audio"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9203"/><param name="libelle" value="Bibliothèque"/><param name="cle" value="bibliotheque"/>
+        <param name="ouvrir" value="mediasettings,music"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9204"/><param name="libelle" value="Interface"/><param name="cle" value="interface"/>
+        <param name="ouvrir" value="interfacesettings,skin"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9205"/><param name="libelle" value="Système"/><param name="cle" value="systeme"/>
+        <param name="ouvrir" value="systemsettings,display"/>
+      </include>
+      <!-- au-delà du Figma : toutes les autres catégories de Kodi, par section -->
+      <control type="label">
+        <width>576</width><height>60</height>
+        <font>groupe</font><textcolor>discret</textcolor>
+        <aligny>bottom</aligny><textoffsetx>36</textoffsetx>
+        <label>Lecteur</label>
+      </control>
+      <include content="Categorie">
+        <param name="id" value="9206"/><param name="libelle" value="Vidéo"/><param name="cle" value="video"/>
+        <param name="ouvrir" value="playersettings,videoplayer"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9207"/><param name="libelle" value="Disques"/><param name="cle" value="disques"/>
+        <param name="ouvrir" value="playersettings,discs"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9208"/><param name="libelle" value="Images"/><param name="cle" value="images"/>
+        <param name="ouvrir" value="playersettings,pictures"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9209"/><param name="libelle" value="Langue des médias"/><param name="cle" value="langue"/>
+        <param name="ouvrir" value="playersettings,language"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9210"/><param name="libelle" value="Sous-titres"/><param name="cle" value="soustitres"/>
+        <param name="ouvrir" value="playersettings,subtitles"/>
+      </include>
+      <control type="label">
+        <width>576</width><height>60</height>
+        <font>groupe</font><textcolor>discret</textcolor>
+        <aligny>bottom</aligny><textoffsetx>36</textoffsetx>
+        <label>Médiathèque</label>
+      </control>
+      <include content="Categorie">
+        <param name="id" value="9211"/><param name="libelle" value="Sources"/><param name="cle" value="sources"/>
+        <param name="ouvrir" value="mediasettings,library"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9212"/><param name="libelle" value="Listes de fichiers"/><param name="cle" value="fichiers"/>
+        <param name="ouvrir" value="mediasettings,filelists"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9213"/><param name="libelle" value="Vidéothèque"/><param name="cle" value="bibvideo"/>
+        <param name="ouvrir" value="mediasettings,video"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9214"/><param name="libelle" value="Photothèque"/><param name="cle" value="bibimages"/>
+        <param name="ouvrir" value="mediasettings,pictures"/>
+      </include>
+      <control type="label">
+        <width>576</width><height>60</height>
+        <font>groupe</font><textcolor>discret</textcolor>
+        <aligny>bottom</aligny><textoffsetx>36</textoffsetx>
+        <label>Interface</label>
+      </control>
+      <include content="Categorie">
+        <param name="id" value="9215"/><param name="libelle" value="Langue et région"/><param name="cle" value="region"/>
+        <param name="ouvrir" value="interfacesettings,regional"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9216"/><param name="libelle" value="Économiseur d'écran"/><param name="cle" value="veille"/>
+        <param name="ouvrir" value="interfacesettings,screensaver"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9217"/><param name="libelle" value="Verrouillage"/><param name="cle" value="verrou"/>
+        <param name="ouvrir" value="interfacesettings,masterlock"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9218"/><param name="libelle" value="Autres"/><param name="cle" value="autres"/>
+        <param name="ouvrir" value="interfacesettings,other"/>
+      </include>
+      <control type="label">
+        <width>576</width><height>60</height>
+        <font>groupe</font><textcolor>discret</textcolor>
+        <aligny>bottom</aligny><textoffsetx>36</textoffsetx>
+        <label>Système</label>
+      </control>
+      <include content="Categorie">
+        <param name="id" value="9219"/><param name="libelle" value="Télécommande et clavier"/><param name="cle" value="entrees"/>
+        <param name="ouvrir" value="systemsettings,input"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9220"/><param name="libelle" value="Internet"/><param name="cle" value="internet"/>
+        <param name="ouvrir" value="systemsettings,network"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9221"/><param name="libelle" value="Énergie"/><param name="cle" value="energie"/>
+        <param name="ouvrir" value="systemsettings,powermanagement"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9222"/><param name="libelle" value="Extensions"/><param name="cle" value="extensions"/>
+        <param name="ouvrir" value="systemsettings,addons"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9223"/><param name="libelle" value="Journal"/><param name="cle" value="journal"/>
+        <param name="ouvrir" value="systemsettings,logging"/>
+      </include>
+      <control type="label">
+        <width>576</width><height>60</height>
+        <font>groupe</font><textcolor>discret</textcolor>
+        <aligny>bottom</aligny><textoffsetx>36</textoffsetx>
+        <label>Services</label>
+      </control>
+      <include content="Categorie">
+        <param name="id" value="9224"/><param name="libelle" value="Appareil sur le réseau"/><param name="cle" value="appareil"/>
+        <param name="ouvrir" value="servicesettings,general"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9225"/><param name="libelle" value="Contrôle à distance"/><param name="cle" value="controle"/>
+        <param name="ouvrir" value="servicesettings,control"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9226"/><param name="libelle" value="UPnP / DLNA"/><param name="cle" value="upnp"/>
+        <param name="ouvrir" value="servicesettings,upnp"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9227"/><param name="libelle" value="AirPlay"/><param name="cle" value="airplay"/>
+        <param name="ouvrir" value="servicesettings,airplay"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9228"/><param name="libelle" value="Partage SMB (Avancé)"/><param name="cle" value="smb"/>
+        <param name="ouvrir" value="servicesettings,smb"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9229"/><param name="libelle" value="Partage NFS (Avancé)"/><param name="cle" value="nfs"/>
+        <param name="ouvrir" value="servicesettings,nfs"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9230"/><param name="libelle" value="Cache (Avancé)"/><param name="cle" value="cache"/>
+        <param name="ouvrir" value="servicesettings,filecache"/>
+      </include>
+      <include content="Categorie">
+        <param name="id" value="9231"/><param name="libelle" value="Météo"/><param name="cle" value="meteo"/>
+        <param name="ouvrir" value="servicesettings,weather"/>
+      </include>
     </control>
 
     <!-- Mettre à jour un skin ou une extension depuis un zip, sans quitter Clear Kodi -->
@@ -73,7 +252,8 @@
       <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
       <texturenofocus/>
       <onclick>InstallFromZip</onclick>
-      <onup>3</onup>
+      <onback>SetFocus(9004)</onback>
+      <onup>9200</onup>
       <ondown>20</ondown>
       <onright>5</onright>
     </control>
@@ -90,19 +270,9 @@
       <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
       <texturenofocus/>
       <onclick>SettingsLevelChange</onclick>
+      <onback>SetFocus(9004)</onback>
       <onup>9098</onup>
       <onright>5</onright>
-    </control>
-    <control type="button" id="10">
-      <pulseonselect>false</pulseonselect>
-      <width>576</width><height>72</height>
-      <font>menu</font>
-      <textcolor>discret</textcolor>
-      <focusedcolor>surfocus</focusedcolor>
-      <textoffsetx>36</textoffsetx>
-      <aligny>center</aligny>
-      <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-      <texturenofocus/>
     </control>
 
     <control type="image">
@@ -110,23 +280,28 @@
       <texture colordiffuse="surface2">white.png</texture>
     </control>
 
-    <!-- Réglages -->
-    <control type="grouplist" id="5">
-      <left>680</left><top>196</top><width>1160</width><height>720</height>
-      <itemgap>4</itemgap>
-      <onleft>3</onleft>
-      <onright>3</onright>
-      <onup>5</onup>
-      <ondown>5</ondown>
-    </control>
-    <include content="GabaritsReglages"><param name="largeur" value="1160"/></include>
+    <control type="group">
+      <include>OuvertureContenu</include>
 
-    <!-- Aide du réglage sélectionné -->
-    <control type="textbox" id="6">
-      <left>680</left><top>944</top><width>1160</width><height>80</height>
-      <font>legende</font>
-      <textcolor>discret</textcolor>
-      <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+      <!-- ===================== Réglages ===================== -->
+      <control type="grouplist" id="5">
+        <left>680</left><top>196</top><width>1160</width><height>740</height>
+        <itemgap>4</itemgap>
+        <onleft>9200</onleft>
+        <onup>5</onup>
+        <ondown>5</ondown>
+        <!-- Retour : d'abord vers les catégories, puis vers l'onglet -->
+        <onback>SetFocus(9200)</onback>
+      </control>
+      <include content="GabaritsReglages"><param name="largeur" value="1160"/></include>
+
+      <!-- Aide du réglage sélectionné -->
+      <control type="textbox" id="6">
+        <left>680</left><top>958</top><width>1160</width><height>84</height>
+        <font>legende</font>
+        <textcolor>discret</textcolor>
+        <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+      </control>
     </control>
 
     <control type="label" id="2">

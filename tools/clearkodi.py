@@ -163,6 +163,7 @@ TAG_CONDITIONS = {"visible", "enable", "onclick", "onfocus", "onunfocus", "onloa
 # conditions booléennes (pas les actions ni les libellés)
 TAG_BOOLEENS = {"visible", "enable", "selected", "usealttexture", "expression"}
 # « ( » en début de condition ou après un opérateur : regroupement, interdit par Kodi
+RE_SETFOCUS = re.compile(r"SetFocus\((-?\d+)", re.I)
 RE_PAREN_GROUPE = re.compile(r"(?:^|[\s+|!\[])\(")
 CONTENEURS = {"list", "panel", "wraplist", "fixedlist", "epggrid"}
 # Kodi fait « pulser » en boucle le fond de ces contrôles quand ils ont le focus,
@@ -436,8 +437,17 @@ class Skin:
                 cible = n.texte
                 if cible.isdigit() and cible not in ids:
                     self.r.erreur(f"{ou} : <{n.tag}> vise l'id {cible}, absent de la fenêtre")
+            # SetFocus(id) dans une action : l'id doit exister (0 sert de valeur neutre aux includes)
+            if n.tag in TAG_NAV or n.tag in ("onclick", "onfocus", "onunfocus", "onload", "onback"):
+                for cible in RE_SETFOCUS.findall(n.texte):
+                    if cible != "0" and cible not in ids:
+                        self.r.erreur(f"{ou} : SetFocus({cible}) vise un id absent de la fenêtre")
             if n.tag == "views":
                 for v in [x.strip() for x in n.texte.split(",") if x.strip()]:
+                    # Kodi n'exécute pas le <onclick> des vues d'une fenêtre média (un clic ouvre le dossier)
+                    if v in ids and ids[v].find("onclick") is not None:
+                        self.r.erreur(f"{ids[v].ou()} : la vue {v} a un <onclick>, que Kodi ignore dans une "
+                                      "fenêtre média — passer par un conteneur à <content> (voir MyMusicNav.xml)")
                     if v not in ids:
                         self.r.erreur(f"{ou} : la vue {v} n'existe pas")
                     elif types[v] not in CONTENEURS:

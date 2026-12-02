@@ -1,25 +1,178 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+  Composants partagés de Clear Kodi (un include = un composant Figma).
+
   Grille : 12 colonnes de 110 px, gouttières de 40 px, marges de 80 px.
   Colonne n (1 à 12) : x = 80 + 150 × (n − 1).
+
+  Règles qui évitent les sautes à l'écran :
+  - L'onglet actif ne dépend pas du contenu chargé (qui se vide un instant pendant chaque
+    chargement) mais de la propriété Window(home).Property(clearkodi.onglet), posée au clic.
+  - Les onglets sont dessinés au même endroit dans toutes les fenêtres et ne s'animent pas
+    à l'ouverture : seul le contenu apparaît en fondu (OuvertureContenu, Apparition).
+  - Les grilles et listes que le skin charge lui-même restent transparentes tant que Kodi
+    les remplit (ChargementConteneur) : on ne voit jamais l'ancien contenu.
+  - Les images apparaissent en fondu (fadetime) au lieu de surgir.
+  - Kodi coupe tout ce qui dépasse d'un conteneur : les cases réservent la place de l'ombre
+    de focus (voir CartePochette).
 -->
 <includes>
 
-  <!-- ===== Conditions nommées ($EXP[…]) ===== -->
+  <!-- ==================================================================================
+       Conditions nommées ($EXP[…]). Regrouper avec [ ], jamais avec ( ).
+       ================================================================================== -->
+  <expression name="OngletAccueil">Window.IsActive(home)</expression>
+  <expression name="OngletArtistes">Window.IsActive(music) + [String.IsEqual(Window(home).Property(clearkodi.onglet),artistes) | [String.IsEmpty(Window(home).Property(clearkodi.onglet)) + String.StartsWith(Container.FolderPath,musicdb://artists/)]]</expression>
+  <expression name="OngletAlbums">Window.IsActive(music) + [String.IsEqual(Window(home).Property(clearkodi.onglet),albums) | [String.IsEmpty(Window(home).Property(clearkodi.onglet)) + !String.StartsWith(Container.FolderPath,musicdb://artists/)]]</expression>
+  <expression name="OngletParametres">Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(interfacesettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings)</expression>
+
   <expression name="PageArtiste">Container.Content(albums) + String.StartsWith(Container.FolderPath,musicdb://artists/)</expression>
-  <!-- Les onglets défilent avec la grille : ils sortent par le haut (et la grille remonte d'autant)
-       dès que la sélection quitte la première rangée, et reviennent quand ils reprennent le focus. -->
-  <expression name="PageDefilee">!ControlGroup(9000).HasFocus() + [[Control.IsVisible(50) + [Container(50).HasPrevious | !Container(50).Row(0)]] | [Control.IsVisible(51) + [Container(51).HasPrevious | !Container(51).Row(0)]]]</expression>
   <expression name="GrilleAlbums">Container.Content(albums) + !String.StartsWith(Container.FolderPath,musicdb://artists/)</expression>
 
+  <!-- Les onglets défilent avec la grille : ils sortent par le haut (et la grille remonte d'autant)
+       dès que la sélection quitte la première rangée, et reviennent quand ils reprennent le focus.
+       100 = accueil, 50 = artistes, 51 = albums. -->
+  <expression name="PageDefilee">!ControlGroup(9000).HasFocus() + [[Control.IsVisible(100) + [Container(100).HasPrevious | !Container(100).Row(0)]] | [Control.IsVisible(50) + [Container(50).HasPrevious | !Container(50).Row(0)]] | [Control.IsVisible(51) + [Container(51).HasPrevious | !Container(51).Row(0)]]]</expression>
+
+  <!-- Libellé du lien retour de la page album : on y arrive depuis l'accueil ou l'onglet Albums -->
+  <variable name="RetourAlbum">
+    <value condition="String.IsEqual(Window(home).Property(clearkodi.onglet),accueil)">Accueil</value>
+    <value>Albums</value>
+  </variable>
+
+  <!-- ==================================================================================
+       Mouvements
+       ================================================================================== -->
   <include name="DefilementPage">
     <animation effect="slide" end="0,-124" time="240" tween="sine" easing="inout" condition="$EXP[PageDefilee]">Conditional</animation>
   </include>
 
-  <!-- ===== Lien retour (composant Figma « Lien retour ») =====
-       Chevron 24 px + libellé, marges 12 / 8. Focus = fond sombre, texte clair.
-       Le libellé est un label à part : dans un bouton, Kodi retire textoffsetx
-       des deux côtés, ce qui coupait « Retour » en « Re… ». -->
+  <!-- Contenu d'une fenêtre principale : fondu court à l'ouverture (les onglets, eux, ne bougent pas) -->
+  <include name="OuvertureContenu">
+    <animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+  </include>
+
+  <!-- Bloc qui remplace un autre dans la même fenêtre (vue, en-tête) : fondu à l'apparition,
+       disparition immédiate pour ne jamais superposer l'ancien et le nouveau -->
+  <include name="Apparition">
+    <animation effect="fade" start="0" end="100" time="150">Visible</animation>
+  </include>
+
+  <!-- Conteneur chargé par le skin (<content>) : transparent tant que Kodi le remplit, sinon on
+       voit un instant le contenu précédent. Une animation plutôt que <visible> : le conteneur
+       doit pouvoir recevoir le focus pendant le chargement. -->
+  <include name="ChargementConteneur">
+    <param name="id"/>
+    <definition>
+      <animation effect="fade" start="100" end="0" time="0" condition="Container($PARAM[id]).IsUpdating">Conditional</animation>
+    </definition>
+  </include>
+
+  <!-- ==================================================================================
+       Onglets (composant Figma « Onglet ») — Accueil, Artistes, Albums, Paramètres
+       Texte 26 px, marges 12 / 8, trait ambré de 4 px sous l'onglet actif, focus = fond sombre.
+       Deux boutons par onglet (actif, normal) : leur largeur est identique, rien ne bouge.
+       Ids : actif 9001 à 9004, normal 9011 à 9014, dans le grouplist 9000 de chaque fenêtre.
+       ================================================================================== -->
+  <include name="PositionOnglets">
+    <left>68</left><top>60</top><width>1772</width><height>65</height>
+    <orientation>horizontal</orientation>
+    <itemgap>20</itemgap>
+  </include>
+
+  <include name="Onglet">
+    <param name="id_actif"/>
+    <param name="id_normal"/>
+    <param name="libelle"/>
+    <param name="actif"/>
+    <param name="action"/>
+    <param name="action2_si">false</param>
+    <param name="action2">SetFocus(0)</param>
+    <param name="action3_si">false</param>
+    <param name="action3">SetFocus(0)</param>
+    <definition>
+      <control type="button" id="$PARAM[id_actif]">
+        <include>StyleOnglet</include>
+        <label>$PARAM[libelle]</label>
+        <textcolor>texte</textcolor>
+        <texturenofocus border="12,0,12,0" colordiffuse="accent">soulignement.png</texturenofocus>
+        <onclick>$PARAM[action]</onclick>
+        <onclick condition="$PARAM[action2_si]">$PARAM[action2]</onclick>
+        <onclick condition="$PARAM[action3_si]">$PARAM[action3]</onclick>
+        <visible>$PARAM[actif]</visible>
+      </control>
+      <control type="button" id="$PARAM[id_normal]">
+        <include>StyleOnglet</include>
+        <label>$PARAM[libelle]</label>
+        <textcolor>discret</textcolor>
+        <texturenofocus/>
+        <onclick>$PARAM[action]</onclick>
+        <onclick condition="$PARAM[action2_si]">$PARAM[action2]</onclick>
+        <onclick condition="$PARAM[action3_si]">$PARAM[action3]</onclick>
+        <visible>!$PARAM[actif]</visible>
+      </control>
+    </definition>
+  </include>
+
+  <include name="StyleOnglet">
+    <pulseonselect>false</pulseonselect>
+    <width>auto</width>
+    <height>65</height>
+    <font>corps</font>
+    <focusedcolor>surfocus</focusedcolor>
+    <textoffsetx>12</textoffsetx>
+    <textoffsety>8</textoffsety>
+    <aligny>top</aligny>
+    <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+    <!-- Retour sur un onglet : revient sur l'onglet actif au lieu de quitter l'écran -->
+    <onback condition="$EXP[OngletAccueil]">SetFocus(9001)</onback>
+    <onback condition="$EXP[OngletArtistes]">SetFocus(9002)</onback>
+    <onback condition="$EXP[OngletAlbums]">SetFocus(9003)</onback>
+    <onback condition="$EXP[OngletParametres]">SetFocus(9004)</onback>
+  </include>
+
+  <!-- Les quatre onglets, à placer dans le grouplist 9000 de chaque fenêtre principale.
+       Clic : on pose d'abord l'onglet (clearkodi.onglet), puis on change de contenu ou de fenêtre. -->
+  <include name="Onglets">
+    <include content="Onglet">
+      <param name="id_actif" value="9001"/><param name="id_normal" value="9011"/>
+      <param name="libelle" value="Accueil"/>
+      <param name="actif" value="$EXP[OngletAccueil]"/>
+      <param name="action" value="SetProperty(clearkodi.onglet,accueil,home)"/>
+      <param name="action2_si" value="!Window.IsActive(home)"/><param name="action2" value="ActivateWindow(home)"/>
+    </include>
+    <include content="Onglet">
+      <param name="id_actif" value="9002"/><param name="id_normal" value="9012"/>
+      <param name="libelle" value="Artistes"/>
+      <param name="actif" value="$EXP[OngletArtistes]"/>
+      <param name="action" value="SetProperty(clearkodi.onglet,artistes,home)"/>
+      <param name="action2_si" value="Window.IsActive(music)"/><param name="action2" value="Container.Update(musicdb://artists/,replace)"/>
+      <param name="action3_si" value="!Window.IsActive(music)"/><param name="action3" value="ActivateWindow(Music,musicdb://artists/,return)"/>
+    </include>
+    <include content="Onglet">
+      <param name="id_actif" value="9003"/><param name="id_normal" value="9013"/>
+      <param name="libelle" value="Albums"/>
+      <param name="actif" value="$EXP[OngletAlbums]"/>
+      <param name="action" value="SetProperty(clearkodi.onglet,albums,home)"/>
+      <param name="action2_si" value="Window.IsActive(music)"/><param name="action2" value="Container.Update(musicdb://albums/,replace)"/>
+      <param name="action3_si" value="!Window.IsActive(music)"/><param name="action3" value="ActivateWindow(Music,musicdb://albums/,return)"/>
+    </include>
+    <include content="Onglet">
+      <param name="id_actif" value="9004"/><param name="id_normal" value="9014"/>
+      <param name="libelle" value="Paramètres"/>
+      <param name="actif" value="$EXP[OngletParametres]"/>
+      <param name="action" value="SetProperty(clearkodi.onglet,parametres,home)"/>
+      <!-- depuis les Paramètres, l'onglet ne fait rien (sinon il changerait la catégorie sans l'ouvrir) -->
+      <param name="action2_si" value="!$EXP[OngletParametres]"/><param name="action2" value="SetProperty(clearkodi.reglage,lecture,home)"/>
+      <param name="action3_si" value="!$EXP[OngletParametres]"/><param name="action3" value="ActivateWindow(playersettings,musicplayer)"/>
+    </include>
+  </include>
+
+  <!-- ==================================================================================
+       Lien retour (composant Figma « Lien retour »)
+       Chevron 24 px + libellé 30 px, marges 12 / 8. Focus = fond sombre, texte clair.
+       Le libellé est un label à part : dans un bouton, Kodi retire textoffsetx des deux côtés.
+       ================================================================================== -->
   <include name="LienRetour">
     <param name="id"/>
     <param name="libelle"/>
@@ -66,12 +219,138 @@
     </definition>
   </include>
 
-  <!-- ===== Cartes des grilles (composants Figma « Pochette » et « Artiste ») =====
-       Une case de grille mesure 300 px de large (260 + gouttière de 40).
-       L'image est décalée de (72, 26) dans la case pour que l'ombre de focus tienne
-       dans la zone du conteneur : Kodi coupe tout ce qui dépasse du conteneur.
-       Le conteneur est donc placé à (x − 72, y − 26) par rapport à la grille Figma.
-       Ombre Figma : noir 28 %, décalage (0, 22), flou 48 → media/ombre-*.png (tools/ombres.py). -->
+  <!-- ==================================================================================
+       Artiste de l'album (composant Figma « Artiste / Lien », état Normal)
+       Photo ronde de 56 px, écart 16, nom 30 px. Affiché sans focus : Kodi ne donne pas aux
+       skins l'identifiant de l'artiste d'un album, le lien ne pourrait mener nulle part de fiable.
+       ================================================================================== -->
+  <include name="ArtisteAlbum">
+    <param name="left"/>
+    <param name="top"/>
+    <param name="photo"/>
+    <param name="nom"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left><top>$PARAM[top]</top><width>1160</width><height>56</height>
+        <control type="image">
+          <left>0</left><top>0</top><width>56</width><height>56</height>
+          <texture colordiffuse="vide">circle.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left><top>0</top><width>56</width><height>56</height>
+          <aspectratio>scale</aspectratio>
+          <fadetime>150</fadetime>
+          <texture background="true" diffuse="circle.png">$PARAM[photo]</texture>
+        </control>
+        <control type="label">
+          <left>72</left><top>0</top><width>1088</width><height>56</height>
+          <font>soustitre</font><aligny>center</aligny><textcolor>texte</textcolor>
+          <label>$PARAM[nom]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ==================================================================================
+       Bouton (composant Figma « Bouton ») : texte 26 px, marges 28 / 12, fond gris clair,
+       focus = fond sombre.
+       ================================================================================== -->
+  <include name="Bouton">
+    <param name="id"/>
+    <param name="libelle"/>
+    <param name="largeur">auto</param>
+    <param name="action"/>
+    <param name="action2_si">false</param>
+    <param name="action2">SetFocus(0)</param>
+    <param name="onup"/>
+    <param name="ondown"/>
+    <param name="onleft"/>
+    <param name="onright"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <pulseonselect>false</pulseonselect>
+        <width>$PARAM[largeur]</width>
+        <height>63</height>
+        <label>$PARAM[libelle]</label>
+        <font>corps</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textoffsetx>28</textoffsetx>
+        <textcolor>texte</textcolor>
+        <focusedcolor>surfocus</focusedcolor>
+        <disabledcolor>discret</disabledcolor>
+        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+        <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
+        <onclick>$PARAM[action]</onclick>
+        <onclick condition="$PARAM[action2_si]">$PARAM[action2]</onclick>
+        <onup>$PARAM[onup]</onup>
+        <ondown>$PARAM[ondown]</ondown>
+        <onleft>$PARAM[onleft]</onleft>
+        <onright>$PARAM[onright]</onright>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ==================================================================================
+       Catégorie (composant Figma « Catégorie ») : texte 30 px, marges 36 / 14, hauteur 67.
+       Normal = texte discret ; Sélectionné = trait ambré de 4 px à gauche, texte foncé ;
+       Focus = fond sombre, texte clair. Le bouton porte le fond, les libellés sont à part
+       pour que leur couleur suive l'état.
+       ================================================================================== -->
+  <include name="Categorie">
+    <param name="id"/>
+    <param name="libelle"/>
+    <!-- cle : nom court retenu dans clearkodi.reglage ; ouvrir : « section,catégorie » de Kodi -->
+    <param name="cle"/>
+    <param name="ouvrir"/>
+    <definition>
+      <control type="group">
+        <width>576</width><height>67</height>
+        <control type="button" id="$PARAM[id]">
+          <pulseonselect>false</pulseonselect>
+          <left>0</left><top>0</top><width>576</width><height>67</height>
+          <label/>
+          <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+          <texturenofocus/>
+          <!-- rouvrir la catégorie déjà affichée ferait clignoter tout l'écran -->
+          <onclick condition="!String.IsEqual(Window(home).Property(clearkodi.reglage),$PARAM[cle])">SetProperty(clearkodi.reglage,$PARAM[cle],home)</onclick>
+          <onclick condition="!String.IsEqual(Window(home).Property(clearkodi.reglage),$PARAM[cle])">ReplaceWindow($PARAM[ouvrir])</onclick>
+          <onback>SetFocus(9004)</onback>
+        </control>
+        <control type="image">
+          <left>0</left><top>0</top><width>4</width><height>67</height>
+          <texture colordiffuse="accent">white.png</texture>
+          <visible>String.IsEqual(Window(home).Property(clearkodi.reglage),$PARAM[cle]) + !Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="label">
+          <left>36</left><top>0</top><width>504</width><height>67</height>
+          <font>soustitre</font><aligny>center</aligny><textcolor>discret</textcolor>
+          <label>$PARAM[libelle]</label>
+          <visible>!String.IsEqual(Window(home).Property(clearkodi.reglage),$PARAM[cle]) + !Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="label">
+          <left>36</left><top>0</top><width>504</width><height>67</height>
+          <font>soustitre</font><aligny>center</aligny><textcolor>texte</textcolor>
+          <label>$PARAM[libelle]</label>
+          <visible>String.IsEqual(Window(home).Property(clearkodi.reglage),$PARAM[cle]) + !Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="label">
+          <left>36</left><top>0</top><width>504</width><height>67</height>
+          <font>soustitre</font><aligny>center</aligny><textcolor>surfocus</textcolor>
+          <label>$PARAM[libelle]</label>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ==================================================================================
+       Cartes des grilles (composants Figma « Pochette » et « Artiste »)
+       Une case mesure 300 px de large (260 + gouttière de 40). L'image est décalée de (72, 26)
+       dans la case pour que l'ombre de focus tienne dans la zone du conteneur ; le conteneur
+       est donc placé à (x − 72, y − 26) par rapport à la grille Figma.
+       Ombre Figma : noir 28 %, décalage (0, 22), flou 48 → media/ombre-*.png (tools/textures.py).
+       ================================================================================== -->
   <include name="CartePochette">
     <param name="sous_titre">$INFO[ListItem.Artist]</param>
     <param name="focus">false</param>
@@ -89,6 +368,7 @@
       <control type="image">
         <left>72</left><top>26</top><width>260</width><height>260</height>
         <aspectratio>scale</aspectratio>
+        <fadetime>150</fadetime>
         <texture background="true" diffuse="mask260.png">$INFO[ListItem.Art(thumb)]</texture>
       </control>
       <control type="label">
@@ -128,6 +408,7 @@
       <control type="image">
         <left>72</left><top>26</top><width>260</width><height>260</height>
         <aspectratio>scale</aspectratio>
+        <fadetime>150</fadetime>
         <texture background="true" diffuse="circle.png">$INFO[ListItem.Art(thumb)]</texture>
       </control>
       <control type="label">
@@ -139,11 +420,28 @@
     </definition>
   </include>
 
-  <!-- ===== Lignes de liste (composant Figma « Piste ») =====
+  <!-- Message à la place d'une grille vide (bibliothèque vide, rien à afficher) -->
+  <include name="GrilleVide">
+    <param name="conteneur"/>
+    <param name="top">150</param>
+    <param name="texte"/>
+    <definition>
+      <control type="label">
+        <left>80</left><top>$PARAM[top]</top><width>1160</width><height>40</height>
+        <font>corps</font><textcolor>discret</textcolor>
+        <label>$PARAM[texte]</label>
+        <visible>Integer.IsEqual(Container($PARAM[conteneur]).NumItems,0) + !Container($PARAM[conteneur]).IsUpdating</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- ==================================================================================
+       Lignes de liste (composant Figma « Piste »)
        Pas de fond sombre : la ligne qui a le focus est soulevée par une ombre courte
-       (media/ombre-ligne.png). Comme pour les grilles, le contenu est décalé de (24, 16)
-       dans la case pour que l'ombre tienne dans la zone du conteneur, qui est donc placé
-       à (x − 24, y − 16) ; la piste en cours de lecture est en ambré avec un filet à gauche. -->
+       (media/ombre-ligne.png). Le contenu est décalé de (24, 16) dans la case pour que l'ombre
+       tienne dans la zone du conteneur, placé donc à (x − 24, y − 16) ; la piste en cours de
+       lecture est en ambré avec un filet à gauche.
+       ================================================================================== -->
   <include name="LignePiste">
     <param name="focus">false</param>
     <param name="conteneur"/>
@@ -163,24 +461,24 @@
         <texture colordiffuse="accent">white.png</texture>
         <visible>ListItem.IsPlaying</visible>
       </control>
-      <control type="label">
-        <left>52</left><top>16</top><width>48</width><height>72</height>
-        <font>corps</font><aligny>center</aligny><textcolor>discret</textcolor>
-        <label>$INFO[ListItem.TrackNumber]</label>
+      <control type="group">
         <visible>!ListItem.IsPlaying</visible>
-      </control>
-      <control type="label">
-        <left>124</left><top>16</top><width>880</width><height>72</height>
-        <font>corps</font><aligny>center</aligny><textcolor>texte</textcolor>
-        <scroll>$PARAM[focus]</scroll>
-        <label>$INFO[ListItem.Title]</label>
-        <visible>!ListItem.IsPlaying</visible>
-      </control>
-      <control type="label">
-        <left>1024</left><top>16</top><width>132</width><height>72</height>
-        <font>corps</font><aligny>center</aligny><align>right</align><textcolor>discret</textcolor>
-        <label>$INFO[ListItem.Duration]</label>
-        <visible>!ListItem.IsPlaying</visible>
+        <control type="label">
+          <left>52</left><top>16</top><width>48</width><height>72</height>
+          <font>corps</font><aligny>center</aligny><textcolor>discret</textcolor>
+          <label>$INFO[ListItem.TrackNumber]</label>
+        </control>
+        <control type="label">
+          <left>124</left><top>16</top><width>880</width><height>72</height>
+          <font>corps</font><aligny>center</aligny><textcolor>texte</textcolor>
+          <scroll>$PARAM[focus]</scroll>
+          <label>$INFO[ListItem.Title]</label>
+        </control>
+        <control type="label">
+          <left>1024</left><top>16</top><width>132</width><height>72</height>
+          <font>corps</font><aligny>center</aligny><align>right</align><textcolor>discret</textcolor>
+          <label>$INFO[ListItem.Duration]</label>
+        </control>
       </control>
       <control type="group">
         <visible>ListItem.IsPlaying</visible>
@@ -204,143 +502,44 @@
     </definition>
   </include>
 
+  <!-- Ligne générique (genres, fichiers…) : libellé à gauche, libellé 2 à droite.
+       Largeurs par défaut pour la liste pleine page (1760) ; le navigateur de fichiers passe les siennes. -->
   <include name="LigneListe">
     <param name="focus">false</param>
     <param name="conteneur"/>
+    <param name="largeur">1760</param>
+    <param name="largeur_ombre">1808</param>
+    <param name="largeur_libelle">1300</param>
+    <param name="gauche_libelle2">1384</param>
+    <param name="largeur_libelle2">372</param>
     <definition>
       <control type="image">
-        <left>0</left><top>-4</top><width>1808</width><height>120</height>
+        <left>0</left><top>-4</top><width>$PARAM[largeur_ombre]</width><height>120</height>
         <texture border="40">ombre-ligne.png</texture>
         <visible>$PARAM[focus] + Control.HasFocus($PARAM[conteneur])</visible>
       </control>
       <control type="image">
-        <left>24</left><top>16</top><width>1760</width><height>72</height>
+        <left>24</left><top>16</top><width>$PARAM[largeur]</width><height>72</height>
         <texture border="6" colordiffuse="fond">rect4.png</texture>
         <visible>$PARAM[focus] + Control.HasFocus($PARAM[conteneur])</visible>
       </control>
       <control type="label">
-        <left>52</left><top>16</top><width>1300</width><height>72</height>
+        <left>52</left><top>16</top><width>$PARAM[largeur_libelle]</width><height>72</height>
         <font>corps</font><aligny>center</aligny><textcolor>texte</textcolor>
         <scroll>$PARAM[focus]</scroll>
         <label>$INFO[ListItem.Label]</label>
       </control>
       <control type="label">
-        <left>1384</left><top>16</top><width>372</width><height>72</height>
+        <left>$PARAM[gauche_libelle2]</left><top>16</top><width>$PARAM[largeur_libelle2]</width><height>72</height>
         <font>corps</font><aligny>center</aligny><align>right</align><textcolor>discret</textcolor>
         <label>$INFO[ListItem.Label2]</label>
       </control>
     </definition>
   </include>
 
-  <!-- Ligne du navigateur de fichiers (FileBrowser.xml) : même principe que LigneListe, sur 1160 px -->
-  <include name="LigneFichier">
-    <param name="focus">false</param>
-    <param name="conteneur"/>
-    <definition>
-      <control type="image">
-        <left>0</left><top>-4</top><width>1208</width><height>120</height>
-        <texture border="40">ombre-ligne.png</texture>
-        <visible>$PARAM[focus] + Control.HasFocus($PARAM[conteneur])</visible>
-      </control>
-      <control type="image">
-        <left>24</left><top>16</top><width>1160</width><height>72</height>
-        <texture border="6" colordiffuse="fond">rect4.png</texture>
-        <visible>$PARAM[focus] + Control.HasFocus($PARAM[conteneur])</visible>
-      </control>
-      <control type="label">
-        <left>52</left><top>16</top><width>820</width><height>72</height>
-        <font>corps</font><aligny>center</aligny><textcolor>texte</textcolor>
-        <scroll>$PARAM[focus]</scroll>
-        <label>$INFO[ListItem.Label]</label>
-      </control>
-      <control type="label">
-        <left>892</left><top>16</top><width>264</width><height>72</height>
-        <font>corps</font><aligny>center</aligny><align>right</align><textcolor>discret</textcolor>
-        <label>$INFO[ListItem.Label2]</label>
-      </control>
-    </definition>
-  </include>
-
-  <!-- ===== Onglet (composant Figma « Onglet ») =====
-       Deux boutons par onglet : l'un s'affiche quand l'onglet est actif (souligné ambré),
-       l'autre sinon (texte discret). Focus = fond sombre, texte clair. -->
-  <include name="Onglet">
-    <param name="id_actif"/>
-    <param name="id_normal"/>
-    <param name="libelle"/>
-    <param name="action"/>
-    <param name="actif">false</param>
-    <!-- Retour sur un onglet : jusqu'à deux actions conditionnelles ; si aucune condition
-         n'est vraie, Retour garde son effet normal (Kodi ignore un <onback> dont la condition est fausse) -->
-    <param name="retour1_si">false</param>
-    <param name="retour1">SetFocus(0)</param>
-    <param name="retour2_si">false</param>
-    <param name="retour2">SetFocus(0)</param>
-    <definition>
-      <control type="button" id="$PARAM[id_actif]">
-        <pulseonselect>false</pulseonselect>
-        <width>auto</width>
-        <height>64</height>
-        <label>$PARAM[libelle]</label>
-        <font>soustitre</font>
-        <textcolor>texte</textcolor>
-        <focusedcolor>surfocus</focusedcolor>
-        <textoffsetx>12</textoffsetx>
-        <textoffsety>8</textoffsety>
-        <aligny>top</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus border="13,0,13,0" colordiffuse="accent">underline.png</texturenofocus>
-        <onclick>$PARAM[action]</onclick>
-        <onback condition="$PARAM[retour1_si]">$PARAM[retour1]</onback>
-        <onback condition="$PARAM[retour2_si]">$PARAM[retour2]</onback>
-        <visible>$PARAM[actif]</visible>
-      </control>
-      <control type="button" id="$PARAM[id_normal]">
-        <pulseonselect>false</pulseonselect>
-        <width>auto</width>
-        <height>64</height>
-        <label>$PARAM[libelle]</label>
-        <font>soustitre</font>
-        <textcolor>discret</textcolor>
-        <focusedcolor>surfocus</focusedcolor>
-        <textoffsetx>12</textoffsetx>
-        <textoffsety>8</textoffsety>
-        <aligny>top</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
-        <onclick>$PARAM[action]</onclick>
-        <onback condition="$PARAM[retour1_si]">$PARAM[retour1]</onback>
-        <onback condition="$PARAM[retour2_si]">$PARAM[retour2]</onback>
-        <visible>!$PARAM[actif]</visible>
-      </control>
-    </definition>
-  </include>
-
-  <!-- ===== Bouton (composant Figma « Bouton ») ===== -->
-  <include name="Bouton">
-    <param name="id"/>
-    <param name="libelle"/>
-    <param name="largeur">auto</param>
-    <definition>
-      <control type="button" id="$PARAM[id]">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width>
-        <height>60</height>
-        <label>$PARAM[libelle]</label>
-        <font>soustitre</font>
-        <align>center</align>
-        <aligny>center</aligny>
-        <textoffsetx>32</textoffsetx>
-        <textcolor>texte</textcolor>
-        <focusedcolor>surfocus</focusedcolor>
-        <disabledcolor>discret</disabledcolor>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus border="6" colordiffuse="surface2">rect4.png</texturenofocus>
-      </control>
-    </definition>
-  </include>
-
-  <!-- ===== Panneau de dialogue : ombre + fond clair, coins 4 px ===== -->
+  <!-- ==================================================================================
+       Dialogues
+       ================================================================================== -->
   <include name="PanneauDialogue">
     <param name="largeur"/>
     <param name="hauteur"/>
@@ -362,29 +561,35 @@
     </definition>
   </include>
 
-  <!-- ===== Gabarits des réglages (composant Figma « Réglage / Ligne ») =====
-       Kodi clone ces contrôles (ids 7 à 15) pour construire la liste des réglages. -->
+  <!-- ==================================================================================
+       Gabarits des réglages (composant Figma « Réglage / Ligne »)
+       Texte 26 px, marges 32 / 20 (hauteur 79), focus = fond sombre ; titres de groupe en
+       capitales (police « groupe »). Kodi clone ces contrôles (ids 7 à 15) pour construire
+       la liste des réglages.
+       ================================================================================== -->
+  <include name="StyleReglage">
+    <param name="largeur"/>
+    <definition>
+      <pulseonselect>false</pulseonselect>
+      <width>$PARAM[largeur]</width><height>79</height>
+      <font>corps</font>
+      <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
+      <textoffsetx>32</textoffsetx><aligny>center</aligny>
+      <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
+      <texturenofocus/>
+    </definition>
+  </include>
+
   <include name="GabaritsReglages">
     <param name="largeur">1160</param>
+    <param name="droite">1096</param>
     <definition>
       <control type="button" id="7">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
       </control>
       <control type="radiobutton" id="8">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
-        <radioposx>1096</radioposx><radiowidth>32</radiowidth><radioheight>32</radioheight>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
+        <radioposx>$PARAM[droite]</radioposx><radiowidth>32</radiowidth><radioheight>32</radioheight>
         <textureradioonfocus colordiffuse="surfocus">check-on.png</textureradioonfocus>
         <textureradioonnofocus colordiffuse="texte">check-on.png</textureradioonnofocus>
         <textureradioofffocus colordiffuse="surfocus">check-off.png</textureradioofffocus>
@@ -393,13 +598,7 @@
         <textureradiooffdisabled colordiffuse="discret">check-off.png</textureradiooffdisabled>
       </control>
       <control type="spincontrolex" id="9">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
         <spinwidth>24</spinwidth><spinheight>24</spinheight><spinposx>24</spinposx>
         <textureup colordiffuse="discret">chevron-right.png</textureup>
         <textureupfocus colordiffuse="surfocus">chevron-right.png</textureupfocus>
@@ -413,43 +612,25 @@
         <texture colordiffuse="surface2">white.png</texture>
       </control>
       <control type="edit" id="12">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
       </control>
       <control type="sliderex" id="13">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
         <sliderwidth>320</sliderwidth><sliderheight>24</sliderheight>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
         <texturesliderbar border="3" colordiffuse="vide">bar.png</texturesliderbar>
         <textureslidernib colordiffuse="texte">nib.png</textureslidernib>
         <textureslidernibfocus colordiffuse="surfocus">nib.png</textureslidernibfocus>
       </control>
+      <!-- titre de groupe : espace de 20 px puis libellé de 28 px (Figma « Méta », capitales) -->
       <control type="label" id="14">
-        <width>$PARAM[largeur]</width><height>56</height>
-        <font>meta</font>
+        <width>$PARAM[largeur]</width><height>52</height>
+        <font>groupe</font>
         <textcolor>discret</textcolor>
         <aligny>bottom</aligny>
-        <textoffsetx>0</textoffsetx>
       </control>
       <control type="colorbutton" id="15">
-        <pulseonselect>false</pulseonselect>
-        <width>$PARAM[largeur]</width><height>72</height>
-        <font>corps</font>
-        <textcolor>texte</textcolor><focusedcolor>surfocus</focusedcolor><disabledcolor>discret</disabledcolor>
-        <textoffsetx>32</textoffsetx><aligny>center</aligny>
-        <texturefocus border="6" colordiffuse="focus">rect4.png</texturefocus>
-        <texturenofocus/>
-        <colorwidth>32</colorwidth><colorheight>32</colorheight><colorposx>1096</colorposx>
+        <include content="StyleReglage"><param name="largeur" value="$PARAM[largeur]"/></include>
+        <colorwidth>32</colorwidth><colorheight>32</colorheight><colorposx>$PARAM[droite]</colorposx>
       </control>
     </definition>
   </include>

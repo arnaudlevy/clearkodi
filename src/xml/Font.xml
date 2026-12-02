@@ -15,5 +15,7 @@
     <font><name>corps</name><filename>InclusiveSans-Regular.ttf</filename><size>26</size></font>
     <font><name>legende</name><filename>InclusiveSans-Regular.ttf</filename><size>20</size></font>
     <font><name>meta</name><filename>InclusiveSans-Medium.ttf</filename><size>20</size></font>
+    <!-- titres de groupe des réglages (Figma « Méta » en capitales) -->
+    <font><name>groupe</name><filename>InclusiveSans-Medium.ttf</filename><size>20</size><style>uppercase</style></font>
   </fontset>
 </fonts>

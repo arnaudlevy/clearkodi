@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Génère les ombres de focus de media/ d'après l'effet Figma des pochettes et des artistes :
+"""Génère les textures calculées de media/ (make textures).
+
+Ombres de focus, d'après l'effet Figma des pochettes et des artistes :
 ombre portée noire, opacité 28 %, décalage (0, 22), flou 48 (écart type 24), sans étalement.
 
-    python3 tools/ombres.py
+    python3 tools/textures.py
 
 ombre-carre.png  (240 × 240, à poser en 9-slice avec border="120") pour un carré de taille quelconque ;
 ombre-cercle.png (404 × 404) pour un cercle de 260 px.
@@ -70,6 +72,15 @@ def ligne():
     ecrire_png(MEDIA / "ombre-ligne.png", taille, taille, lambda x, y: 0.16 * profil(x) * profil(y))
 
 
+def soulignement():
+    """Trait de 4 px sous le libellé d'un onglet actif (composant Figma « Onglet »).
+    Onglet de 65 px : marge 8, texte 39 (26 × 1,5), écart 6, trait 4, marge 8.
+    9-slice border="12,0,12,0" : le trait couvre la largeur moins les marges de 12 px."""
+    largeur, hauteur = 36, 65
+    ecrire_png(MEDIA / "soulignement.png", largeur, hauteur,
+               lambda x, y: 1.0 if 12 <= x < largeur - 12 and 53 <= y < 57 else 0.0)
+
+
 def cercle():
     rayon = 130
     taille = 2 * rayon + 2 * MARGE
@@ -86,3 +97,4 @@ if __name__ == "__main__":
     carre()
     cercle()
     ligne()
+    soulignement()

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Le hub des paramètres n'existe pas : on va directement à la section Lecture. -->
+<!-- Kodi ouvre cette fenêtre pour « Paramètres » (touche, menu) : on va directement à Lecture. -->
 <window>
   <backgroundcolor>FFF5F4F1</backgroundcolor>
-  <onload>ReplaceWindow(playersettings)</onload>
+  <onload>SetProperty(clearkodi.reglage,lecture,home)</onload>
+  <onload>ReplaceWindow(playersettings,musicplayer)</onload>
   <controls/>
 </window>

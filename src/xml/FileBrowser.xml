@@ -23,10 +23,10 @@
         <onright>9000</onright><onup>450</onup><ondown>450</ondown>
         <scrolltime tween="sine">200</scrolltime>
         <itemlayout width="1208" height="74">
-          <include content="LigneFichier"><param name="conteneur" value="450"/></include>
+          <include content="LigneListe"><param name="conteneur" value="450"/><param name="largeur" value="1160"/><param name="largeur_ombre" value="1208"/><param name="largeur_libelle" value="820"/><param name="gauche_libelle2" value="892"/><param name="largeur_libelle2" value="264"/></include>
         </itemlayout>
         <focusedlayout width="1208" height="74">
-          <include content="LigneFichier"><param name="conteneur" value="450"/><param name="focus" value="true"/></include>
+          <include content="LigneListe"><param name="conteneur" value="450"/><param name="focus" value="true"/><param name="largeur" value="1160"/><param name="largeur_ombre" value="1208"/><param name="largeur_libelle" value="820"/><param name="gauche_libelle2" value="892"/><param name="largeur_libelle2" value="264"/></include>
         </focusedlayout>
       </control>
       <control type="list" id="451">
@@ -34,10 +34,10 @@
         <onright>9000</onright><onup>451</onup><ondown>451</ondown>
         <scrolltime tween="sine">200</scrolltime>
         <itemlayout width="1208" height="74">
-          <include content="LigneFichier"><param name="conteneur" value="451"/></include>
+          <include content="LigneListe"><param name="conteneur" value="451"/><param name="largeur" value="1160"/><param name="largeur_ombre" value="1208"/><param name="largeur_libelle" value="820"/><param name="gauche_libelle2" value="892"/><param name="largeur_libelle2" value="264"/></include>
         </itemlayout>
         <focusedlayout width="1208" height="74">
-          <include content="LigneFichier"><param name="conteneur" value="451"/><param name="focus" value="true"/></include>
+          <include content="LigneListe"><param name="conteneur" value="451"/><param name="focus" value="true"/><param name="largeur" value="1160"/><param name="largeur_ombre" value="1208"/><param name="largeur_libelle" value="820"/><param name="gauche_libelle2" value="892"/><param name="largeur_libelle2" value="264"/></include>
         </focusedlayout>
       </control>
       <control type="label" id="412">

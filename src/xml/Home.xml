@@ -1,7 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Pas d'accueil : on ouvre directement la bibliothèque, sur les albums. -->
+<!--
+  M1 · Accueil : des albums au hasard.
+  La grille 100 charge elle-même la bibliothèque (<content>), triée au hasard. Kodi garde ces
+  éléments quand on quitte l'accueil : l'ordre reste le même en revenant d'un album, il ne
+  change qu'au prochain démarrage (ou quand la bibliothèque change).
+-->
 <window>
+  <defaultcontrol always="true">100</defaultcontrol>
   <backgroundcolor>FFF5F4F1</backgroundcolor>
-  <onload>ActivateWindow(Music,musicdb://albums/,return)</onload>
-  <controls/>
+  <menucontrol>9000</menucontrol>
+  <onload>SetProperty(clearkodi.onglet,accueil,home)</onload>
+  <controls>
+
+    <control type="grouplist" id="9000">
+      <include>PositionOnglets</include>
+      <include>DefilementPage</include>
+      <ondown>100</ondown>
+      <include>Onglets</include>
+    </control>
+
+    <control type="group">
+      <include>OuvertureContenu</include>
+      <control type="panel" id="100">
+        <left>8</left><top>124</top><width>1904</width><height>1080</height>
+        <include>DefilementPage</include>
+        <include content="ChargementConteneur"><param name="id" value="100"/></include>
+        <onup>9000</onup>
+        <onback>SetFocus(9001)</onback>
+        <orientation>vertical</orientation>
+        <scrolltime tween="sine">240</scrolltime>
+        <!-- ouvre la page de l'album ; son lien retour ramène ici -->
+        <onclick>ActivateWindow(Music,$ESCINFO[ListItem.FolderPath],return)</onclick>
+        <itemlayout width="300" height="364">
+          <include content="CartePochette"><param name="conteneur" value="100"/></include>
+        </itemlayout>
+        <focusedlayout width="300" height="364">
+          <include content="CartePochette"><param name="conteneur" value="100"/><param name="focus" value="true"/></include>
+        </focusedlayout>
+        <content target="music" sortby="random" limit="60">musicdb://albums/</content>
+      </control>
+      <include content="GrilleVide">
+        <param name="conteneur" value="100"/>
+        <param name="texte" value="La bibliothèque musicale est vide. Ajoute ta musique depuis Paramètres › Bibliothèque."/>
+      </include>
+    </control>
+
+  </controls>
 </window>

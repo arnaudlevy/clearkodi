@@ -2,7 +2,7 @@
 PY ?= python3
 OUTIL = $(PY) tools/clearkodi.py
 
-.PHONY: help check link unlink run log setup reload watch debug version ombres dist clean
+.PHONY: help check link unlink run log setup reload watch debug version textures dist clean
 
 help:
 	@$(OUTIL)
@@ -37,8 +37,8 @@ debug:   ## affiche/masque le calque de debug (fenêtre, contrôle sous le point
 version: ## affiche la version ; make version V=0.2.0 (ou V=patch|minor|major) la change
 	@$(OUTIL) version $(V)
 
-ombres:  ## régénère media/ombre-*.png (ombre de focus du Figma)
-	@$(PY) tools/ombres.py
+textures: ## régénère les textures calculées de media/ (ombres de focus, soulignement)
+	@$(PY) tools/textures.py
 
 dist:    ## vérifie puis crée dist/skin.clearkodi-<version>.zip
 	@$(OUTIL) dist
