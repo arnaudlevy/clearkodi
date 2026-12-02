@@ -5,11 +5,17 @@ Les outils sont dans [tools/clearkodi.py](tools/clearkodi.py) : Python 3.8+, rie
 Le `Makefile` en donne des raccourcis.
 
 ![Accueil](docs/M1 · Accueil.jpg)
+
 ![Artistes](docs/M2 · Artistes.jpg)
+
 ![Artiste](docs/M3 · Artiste.jpg)
+
 ![Albums](docs/M4 · Albums.jpg)
+
 ![Album](docs/M5 · Album.jpg)
+
 ![En cours de lecture](docs/M6 · En cours de lecture.jpg)
+
 ![Paramètres](docs/M7 · Paramètres.jpg)
 
 
